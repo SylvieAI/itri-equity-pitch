@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ITRI — Long Equity Pitch | ShaoChen Hsiao</title>
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700&f[]=cabinet-grotesk@700,800,900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js">
+</script>
+<style>
+:root {
+  --fd: 'Cabinet Grotesk', sans-serif;
+  --fb: 'Satoshi', sans-serif;
+  --fm: 'JetBrains Mono', monospace;
+  --bg:    #f8fafb;
+  --s0:    #ffffff;
+  --s1:    #f0f4f8;
+  --s2:    #e4ecf5;
+  --bd:    #dde4ee;
+  --bd2:   #c5d0e0;
+  --tx:    #0e1420;
+  --tm:    #3a4560;
+  --tmt:   #6b7a99;
+  --tf:    #a0adc0;
+  --el:    #0066cc;
+  --el1:   #e8f2ff;
+  --el2:   #3388dd;
+  --gn:    #00875a;
+  --gn1:   #e3f5ee;
+  --am:    #b45309;
+  --am1:   #fef3c7;
+  --rd:    #c53030;
+  --rd1:   #fff0f0;
+  --gl:    rgba(0,102,204,0.05);
+  --r:     10px;
+  --rl:    16px;
+  --tr:    180ms cubic-bezier(.16,1,.3,1);
+  --txs:   clamp(.72rem,.68rem+.2vw,.82rem);
+  --txb:   clamp(.92rem,.88rem+.2vw,1rem);
+  --tgl:   clamp(1.05rem,.95rem+.5vw,1.3rem);
+  --txl:   clamp(1.3rem,1rem+1.2vw,1.9rem);
+  --txh:   clamp(1.85rem,1.2rem+2.5vw,3.2rem);
+  --txhero:clamp(2.8rem,1.2rem+5.5vw,5.5rem);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+body{font-family:var(--fb);background:var(--bg);color:var(--tx);font-size:var(--txb);line-height:1.7;-webkit-font-smoothing:antialiased;background-image:linear-gradient(var(--gl) 1px,transparent 1px),linear-gradient(90deg,var(--gl) 1px,transparent 1px);background-size:32px 32px;animation:fadeIn 0.6s ease both}
+
+/* NAV */
+#nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(248,250,251,.94);backdrop-filter:blur(20px);border-bottom:1px solid var(--bd);padding:0 clamp(1rem,4vw,2.5rem);height:54px;display:flex;align-items:center;justify-content:space-between;gap:.75rem}
+.nb{display:flex;align-items:center;gap:9px;font-family:var(--fd);font-weight:900;font-size:var(--txs);letter-spacing:-.02em;color:var(--tx);white-space:nowrap}
+.bp{background:var(--gn);color:#fff;border-radius:4px;padding:2px 7px;font-family:var(--fm);font-size:.65rem;font-weight:600;letter-spacing:.08em}
+.nl{display:flex;gap:0;list-style:none;overflow-x:auto;scrollbar-width:none}
+.nl::-webkit-scrollbar{display:none}
+.nl a{display:block;padding:0 11px;height:54px;line-height:54px;font-size:var(--txs);font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--tmt);text-decoration:none;border-bottom:2px solid transparent;white-space:nowrap;transition:all var(--tr)}
+.nl a:hover{color:var(--tx);border-color:var(--bd2)}
+.nl a.active{color:var(--el);border-color:var(--el)}
+.nr{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.np{font-family:var(--fm);font-size:var(--txs);color:var(--tmt);white-space:nowrap}
+.np strong{color:var(--tx)}
+.pdf-btn{display:inline-flex;align-items:center;gap:6px;background:var(--el);color:#fff;border-radius:6px;padding:5px 12px;font-family:var(--fm);font-size:var(--txs);font-weight:600;text-decoration:none;white-space:nowrap;transition:background var(--tr)}
+.pdf-btn:hover{background:var(--el2)}
+.pdf-btn svg{flex-shrink:0}
+
+/* LAYOUT */
+main{padding-top:54px}
+.sec{max-width:940px;margin:0 auto;padding:clamp(2.5rem,5vw,4rem) clamp(1rem,4vw,2rem);border-bottom:1px solid var(--bd)}
+.sec:last-child{border-bottom:none}
+.sn{font-family:var(--fm);font-size:var(--txs);color:var(--el);letter-spacing:.08em;display:block;margin-bottom:5px}
+.st{font-family:var(--fd);font-weight:900;font-size:var(--txh);letter-spacing:-.03em;line-height:1.05;margin-bottom:5px;color:var(--tx)}
+.ss{color:var(--tmt);font-size:var(--txs);margin-bottom:2.5rem;max-width:64ch}
+.div{height:1px;background:var(--bd);margin:2rem 0}
+
+/* HERO */
+#hero{background:linear-gradient(135deg,#fff 0%,#f0f6ff 55%,#e8f4f0 100%);border-bottom:1px solid var(--bd);position:relative;overflow:hidden}
+#hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(0,102,204,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,102,204,.04) 1px,transparent 1px);background-size:24px 24px;pointer-events:none}
+.hi{max-width:940px;margin:0 auto;padding:clamp(3.5rem,8vw,6rem) clamp(1rem,4vw,2rem) clamp(2.5rem,5vw,4rem);position:relative}
+.bolt-bg{position:absolute;right:-30px;top:50%;transform:translateY(-50%);opacity:.04;pointer-events:none;width:280px}
+.ey{display:inline-flex;align-items:center;gap:8px;font-family:var(--fm);font-size:var(--txs);color:var(--el);letter-spacing:.08em;text-transform:uppercase;background:var(--el1);border:1px solid rgba(0,102,204,.2);border-radius:100px;padding:4px 14px;margin-bottom:1.5rem}
+.ey::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--el);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.75)}}
+.ht{font-family:var(--fd);font-size:var(--txhero);font-weight:900;letter-spacing:-.04em;line-height:1.0;margin-bottom:1.5rem;color:var(--tx)}
+.ht .el{color:var(--el);text-decoration:none}
+.ht .gn{color:var(--gn);text-decoration:none}
+.hs{font-size:var(--tgl);color:var(--tm);max-width:52ch;line-height:1.55;margin-bottom:2.5rem}
+.hs strong{color:var(--tx)}
+
+/* KPI strip */
+.kpi-row{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--bd);border:1px solid var(--bd);border-radius:var(--rl);overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.06)}
+.kpi{background:var(--s0);padding:16px 14px;display:flex;flex-direction:column;gap:3px}
+.kl{font-family:var(--fm);font-size:.62rem;color:var(--tf);text-transform:uppercase;letter-spacing:.07em}
+.kv{font-family:var(--fd);font-weight:900;font-size:var(--tgl);letter-spacing:-.02em;line-height:1}
+.kv.el{color:var(--el)}.kv.gn{color:var(--gn)}.kv.am{color:var(--am)}
+.ks{font-size:.62rem;color:var(--tf)}
+
+/* PDF HERO LINK */
+.pdf-hero{display:inline-flex;align-items:center;gap:8px;margin-top:2rem;background:var(--s0);border:1px solid var(--bd2);border-radius:var(--r);padding:10px 18px;font-size:var(--txs);color:var(--tx);text-decoration:none;font-weight:600;transition:all var(--tr);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.pdf-hero:hover{border-color:var(--el);color:var(--el);box-shadow:0 4px 16px rgba(0,102,204,.12)}
+
+/* CARDS */
+.card{background:var(--s0);border:1px solid var(--bd);border-radius:var(--rl);padding:22px;margin-bottom:12px;transition:box-shadow var(--tr),border-color var(--tr)}
+.card:hover{box-shadow:0 4px 18px rgba(0,0,0,.06);border-color:var(--bd2)}
+.ct{font-family:var(--fm);font-size:var(--txs);letter-spacing:.08em;text-transform:uppercase;margin-bottom:9px;display:block;color:var(--tmt)}
+.cb{font-size:var(--txs);line-height:1.7;color:var(--tm)}
+.cb strong{color:var(--tx)}
+.card.hl-gn{border-color:var(--gn);border-left:4px solid var(--gn);background:linear-gradient(135deg,var(--gn1),#fff)}
+.card.hl-gn .ct{color:var(--gn)}
+.card.hl-gn .cb{font-family:var(--fd);font-weight:700;font-size:var(--tgl);letter-spacing:-.02em;line-height:1.35;color:var(--tx)}
+.card.hl-el{border-left:4px solid var(--el);background:linear-gradient(135deg,var(--el1),#fff)}
+.card.hl-el .ct{color:var(--el)}
+.card.hl-rd{border-left:4px solid var(--rd);background:linear-gradient(135deg,var(--rd1),#fff)}
+.card.hl-rd .ct{color:var(--rd)}
+
+/* ACCORDION — "More detail" sections */
+.acc-wrap{border:1px solid var(--bd);border-radius:var(--rl);overflow:hidden;margin-bottom:12px}
+.acc-btn{width:100%;background:var(--s1);border:none;cursor:pointer;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:1rem;font-family:var(--fb);font-size:var(--txs);font-weight:600;color:var(--tmt);text-align:left;transition:background var(--tr);border-top:1px solid var(--bd)}
+.acc-wrap .acc-btn:first-child{border-top:none}
+.acc-btn:hover{background:var(--s2);color:var(--tx)}
+.acc-btn.open{background:var(--s0);color:var(--el)}
+.acc-arrow{font-size:.9rem;transition:transform var(--tr);flex-shrink:0}
+.acc-btn.open .acc-arrow{transform:rotate(180deg)}
+.acc-body{display:none;padding:18px 20px;background:var(--s0);border-top:1px solid var(--bd)}
+.acc-body.open{display:block}
+
+/* TABLES */
+.tw{overflow-x:auto;margin-bottom:1.5rem;border-radius:var(--r);border:1px solid var(--bd);box-shadow:0 2px 10px rgba(0,0,0,.03)}
+table{width:100%;border-collapse:collapse;font-size:var(--txs)}
+thead th{background:var(--s1);color:var(--tmt);font-family:var(--fm);font-weight:500;font-size:.66rem;letter-spacing:.07em;text-transform:uppercase;padding:9px 13px;text-align:left;border-bottom:1px solid var(--bd)}
+tbody td{padding:8px 13px;border-bottom:1px solid var(--bd);color:var(--tm);vertical-align:middle}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:var(--s1)}
+tr.rh td{background:var(--el1)}
+tr.rg td{background:var(--gn1)}
+.mn{font-family:var(--fm);font-size:.75rem}
+.tg{color:var(--gn);font-weight:700}.tr2{color:var(--rd)}.te{color:var(--el);font-weight:600}.tm2{color:var(--tmt)}.tb{font-weight:700;color:var(--tx)}
+
+/* SCENARIO CARDS */
+.sc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:1.5rem}
+.sc{border:1px solid var(--bd);border-radius:var(--rl);padding:20px;background:var(--s0);position:relative;overflow:hidden}
+.sc::after{content:'';position:absolute;top:0;left:0;right:0;height:4px}
+.sc.bull::after{background:var(--gn)}.sc.base::after{background:var(--el)}.sc.bear::after{background:var(--rd)}
+.sc-tag{font-family:var(--fm);font-size:.66rem;letter-spacing:.09em;text-transform:uppercase;margin-bottom:3px}
+.bull .sc-tag{color:var(--gn)}.base .sc-tag{color:var(--el)}.bear .sc-tag{color:var(--rd)}
+.sc-prob{font-size:var(--txs);color:var(--tf);font-family:var(--fm);margin-bottom:7px}
+.sc-px{font-family:var(--fd);font-weight:900;font-size:var(--txl);letter-spacing:-.03em;line-height:1;margin-bottom:2px}
+.bull .sc-px{color:var(--gn)}.base .sc-px{color:var(--el)}.bear .sc-px{color:var(--rd)}
+.sc-ret{font-family:var(--fm);font-size:var(--txb);margin-bottom:8px}
+.sc-d{font-size:var(--txs);color:var(--tmt);line-height:1.5}
+.wt-row{background:linear-gradient(135deg,var(--el1),#fff);border:1px solid var(--el);border-radius:var(--rl);padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1.5rem;flex-wrap:wrap}
+.wl{font-family:var(--fm);font-size:var(--txs);color:var(--tmt)}
+.wn{font-size:var(--txs);color:var(--tf);margin-top:3px}
+.wp{font-family:var(--fd);font-weight:900;font-size:var(--txh);letter-spacing:-.04em;color:var(--el)}
+.wr{font-family:var(--fm);font-size:var(--txl);color:var(--gn);font-weight:700}
+
+/* CHARTS */
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:1.5rem}
+.cb2{background:var(--s0);border:1px solid var(--bd);border-radius:var(--rl);padding:18px;box-shadow:0 2px 10px rgba(0,0,0,.03)}
+.cb2.wide{grid-column:1/-1}
+.cl{font-family:var(--fm);font-size:.65rem;color:var(--tmt);letter-spacing:.07em;text-transform:uppercase;margin-bottom:12px}
+.ca{position:relative;height:165px}
+.ca.t{height:205px}
+
+/* PILLARS */
+.pills{display:flex;flex-direction:column;gap:9px}
+.pill{background:var(--s0);border:1px solid var(--bd);border-radius:var(--rl);padding:18px 22px;display:grid;grid-template-columns:34px 1fr 1fr;gap:18px;transition:border-color var(--tr),box-shadow var(--tr)}
+.pill:hover{border-color:var(--el);box-shadow:0 0 0 3px var(--el1)}
+.pn{font-family:var(--fm);font-size:var(--tgl);color:var(--el);font-weight:600;padding-top:1px}
+.pt{font-weight:700;margin-bottom:3px;font-size:var(--txs)}
+.pe{font-size:var(--txs);color:var(--tmt);line-height:1.55}
+.pg{font-size:var(--txs);color:var(--tf);font-style:italic;line-height:1.55;padding-top:1px;border-left:2px solid var(--bd2);padding-left:13px}
+
+/* ESG */
+.esg-g{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:1.5rem}
+.esg-c{background:linear-gradient(135deg,var(--gn1),#fff);border:1px solid rgba(0,135,90,.2);border-radius:var(--rl);padding:18px}
+.ei{font-size:1.6rem;margin-bottom:8px}
+.ev{font-family:var(--fd);font-weight:900;font-size:var(--txl);color:var(--gn);letter-spacing:-.02em;line-height:1;margin-bottom:3px}
+.ed{font-size:var(--txs);color:var(--tmt);line-height:1.5}
+
+/* SEGMENT FLOW */
+.sf{display:grid;grid-template-columns:repeat(4,1fr);background:var(--bd);gap:1px;border:1px solid var(--bd);border-radius:var(--rl);overflow:hidden;margin-bottom:1.5rem}
+.sg{padding:18px;background:var(--s0);position:relative}
+.sg::after{content:'→';position:absolute;right:-8px;top:50%;transform:translateY(-50%);color:var(--tf);font-size:1.1rem;z-index:2}
+.sg:last-child::after{display:none}
+.sr{font-family:var(--fd);font-weight:900;font-size:var(--tgl);color:var(--el);line-height:1}
+.snm{font-weight:700;font-size:var(--txs);margin-bottom:2px}
+.sp{font-family:var(--fm);font-size:var(--txs);color:var(--tmt);margin-bottom:5px}
+.sd{font-size:.68rem;color:var(--tf);line-height:1.4}
+.sgr.pos{color:var(--gn);font-weight:700;font-size:var(--txs)}.sgr.neg{color:var(--rd);font-size:var(--txs)}
+
+/* CREDIT ROW */
+.cr{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--bd);border:1px solid var(--bd);border-radius:var(--rl);overflow:hidden;margin-bottom:1.5rem}
+.cc{background:var(--s0);padding:16px}
+.ccl{font-family:var(--fm);font-size:.62rem;color:var(--tf);text-transform:uppercase;letter-spacing:.07em;margin-bottom:3px}
+.ccv{font-family:var(--fd);font-weight:900;font-size:var(--tgl);letter-spacing:-.02em;line-height:1;color:var(--tx)}
+.ccv.ok{color:var(--gn)}
+.ccn{font-size:.65rem;color:var(--tf);margin-top:3px}
+
+/* MA GRID */
+.mag{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:1.5rem}
+.mac{background:var(--s0);border:1px solid var(--bd);border-radius:var(--rl);padding:20px;border-top:3px solid var(--el)}
+.man{font-family:var(--fd);font-weight:900;font-size:var(--tgl);margin-bottom:3px}
+.map{font-family:var(--fm);font-size:var(--txs);color:var(--el);margin-bottom:10px}
+.mr{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--bd);font-size:var(--txs)}
+.mr:last-child{border-bottom:none}
+.mk{color:var(--tmt)}.mv{font-weight:600;color:var(--tx);text-align:right}.mv.ok{color:var(--gn)}
+
+/* PROOF GRID */
+.pg2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:1.5rem}
+.pc{background:var(--s0);border:1px solid var(--bd);border-radius:var(--rl);padding:18px;transition:border-color var(--tr)}
+.pc:hover{border-color:var(--el)}
+.ps{font-family:var(--fm);font-size:.65rem;color:var(--el);letter-spacing:.06em;text-transform:uppercase;margin-bottom:5px}
+.pf{font-weight:700;font-size:var(--txs);margin-bottom:5px;line-height:1.35}
+.pi{font-size:var(--txs);color:var(--tmt);line-height:1.5}
+
+/* CATALYSTS */
+/* TIMELINE — Why Now */
+/* Clean timeline — no absolute positioning, no overflow */
+.timeline{display:flex;flex-direction:column;gap:12px;position:relative;padding-left:14px}
+.timeline::before{content:'';position:absolute;left:0;top:20px;bottom:20px;width:2px;background:linear-gradient(to bottom,var(--el),rgba(0,102,204,.15));border-radius:2px}
+.tl-item{padding-left:20px;position:relative}
+.tl-dot{position:absolute;left:-6px;top:16px;width:14px;height:14px;border-radius:50%;background:var(--el);border:3px solid #fff;box-shadow:0 0 0 3px var(--el1),0 0 10px rgba(0,102,204,.3);z-index:2}
+.tl-date{font-family:var(--fm);font-size:var(--txs);color:var(--el);font-weight:600;letter-spacing:.04em;margin-bottom:6px;display:block}
+.tl-card{background:var(--s0);border:1px solid var(--bd);border-radius:var(--rl);padding:14px 18px;transition:border-color var(--tr),box-shadow var(--tr)}
+.tl-card:hover{border-color:var(--el);box-shadow:0 4px 16px rgba(0,102,204,.08)}
+.tl-card p{font-size:var(--txs);line-height:1.65;color:var(--tm);margin:0}
+.tl-card p strong{color:var(--tx)}
+.tl-item:last-child{padding-bottom:0}
+
+/* RISKS */
+.risks{display:flex;flex-direction:column;gap:9px}
+.risk{display:grid;grid-template-columns:1fr 66px;gap:10px;padding:13px 17px;background:var(--s0);border:1px solid var(--bd);border-radius:var(--r);align-items:center}
+.rt{font-size:var(--txs);line-height:1.5;color:var(--tm)}
+.rt strong{color:var(--tx)}
+.rl2{font-family:var(--fm);font-size:var(--txs);font-weight:700;text-align:right;letter-spacing:.04em}
+.lh{color:var(--rd)}.lm{color:var(--am)}.ll{color:var(--gn)}
+
+/* MILESTONE TABLE */
+.ml-row{display:grid;grid-template-columns:clamp(90px,12vw,130px) 1fr 1fr 1fr;gap:0;border:1px solid var(--bd);border-radius:var(--rl);overflow:hidden;margin-bottom:1.5rem}
+.ml-cell{padding:13px 15px;border-right:1px solid var(--bd);border-bottom:1px solid var(--bd);font-size:var(--txs)}
+.ml-cell:last-child{border-right:none}
+.ml-row:last-child .ml-cell{border-bottom:none}
+.ml-hdr{background:var(--s1);font-family:var(--fm);font-size:.65rem;color:var(--tmt);text-transform:uppercase;letter-spacing:.06em}
+
+/* ANALYST TABLE  */
+.analyst-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:1rem}
+.ag{background:var(--s0);border:1px solid var(--bd);border-radius:var(--r);padding:12px;font-size:var(--txs)}
+.ag-firm{font-weight:700;margin-bottom:2px}
+.ag-detail{color:var(--tmt);font-size:var(--txs)}
+.ag-pt{font-family:var(--fm);color:var(--el);font-weight:600}
+
+/* CONCLUSION STRIP */
+.conc{background:linear-gradient(135deg,var(--el1) 0%,var(--gn1) 100%);border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);padding:3rem 2rem}
+.conc-in{max-width:940px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:center}
+
+/* FOOTER */
+.li-btn{color:var(--tmt);transition:color var(--tr);padding:4px;border-radius:4px;display:flex;align-items:center}
+.li-btn:hover{color:#0077b5}
+footer{background:var(--s1);border-top:1px solid var(--bd);padding:2.5rem 2rem;text-align:center;font-size:var(--txs);color:var(--tmt);line-height:1.8}
+.fi{max-width:940px;margin:0 auto}
+
+/* RESPONSIVE */
+@media(max-width:760px){
+  .kpi-row{grid-template-columns:repeat(3,1fr)}
+  .sc-grid{grid-template-columns:1fr}
+  .cg{grid-template-columns:1fr}
+  .pill{grid-template-columns:26px 1fr}
+  .pg{grid-column:2}
+  .pg2{grid-template-columns:1fr}
+  .esg-g{grid-template-columns:1fr 1fr}
+  .sf{grid-template-columns:1fr 1fr}
+  .mag{grid-template-columns:1fr}
+  .cr{grid-template-columns:1fr 1fr}
+  .nl{display:none}
+  .analyst-grid{grid-template-columns:1fr 1fr}
+  .ml-row{grid-template-columns:1fr}.ml-hdr{display:none}
+  .conc-in{grid-template-columns:1fr;text-align:left}
+}
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nb">
+    <div style="height:28px;display:flex;align-items:center"><svg viewBox="0 0 282 130.53" height="28" xmlns="http://www.w3.org/2000/svg" aria-label="Itron" style="flex-shrink:0"><polygon fill="#FFC844" points="174.49,20.75 165.34,76.42 222.99,11.83"/><path fill="#D02C2F" d="M186.43,62.25l-11.92,13.36c4.17,3.2,7.01,8.28,7.01,13.95c0,9.7-7.87,17.57-17.57,17.57c-9.7,0-17.57-7.87-17.57-17.57c0-8.06,5.81-14.78,13.21-16.85l3.04-18.5c-18.78,0.88-34.1,16.35-34.1,35.35c0,19.56,15.86,35.42,35.42,35.42s35.42-15.86,35.42-35.42C199.37,78.62,194.22,68.75,186.43,62.25z"/><path fill="#D02C2F" d="M63.37,37.12l-19.26,3.51V58.1h-9.48v15.99h9.48v22.62c0,20.74,8.94,26.26,24.02,26.21c1.89-0.01,8.36-0.01,8.36-0.01l-0.02-19.77c0,0-6.6,0.18-8.16-0.52c-3.15-1.42-4.91-3.59-4.91-7.19c0-0.01-0.01-21.3-0.01-21.3h13.09v-0.17V58.1H63.37V37.12z"/><polygon fill="#D02C2F" points="7.57,33.86 7.57,122.9 27.11,122.9 27.11,30.27"/><path fill="#D02C2F" d="M123.07,54.87c-7.81,0.08-14.56,2.27-19.99,8.84l0-9.18l-14.21,2.61L84,58.07v64.83l19.13,0.02V88.63c0.01-0.68,0.01-3.01,0.01-3.54c0-7.95,6.44-14.18,14.39-14.39c2.35-0.06,5.75,0.51,7.26,1.33c3.58-8.72,11.41-15.04,11.41-15.04C132.18,55.21,128.31,54.82,123.07,54.87z"/><path fill="#D02C2F" d="M246.01,55.03c-7.81,0.06-14.74,2.87-19.92,9.01l-0.03-9.55L206.94,58v64.92h19.13V88.78c0.01-0.68,0.01-3.01,0.01-3.54c0-7.95,6.44-14.39,14.39-14.39c7.95,0,14.39,6.44,14.39,14.39c0,0.19,0.04,1.93,0.04,2.66v34.98h19.53V87.76C274.38,62.74,262.73,54.91,246.01,55.03z"/></svg></div>
+    <span class="bp">BUY</span>
+  </div>
+  <ul class="nl">
+    <li><a href="#rec">Recommendation</a></li>
+    <li><a href="#thesis">Thesis</a></li>
+    <li><a href="#macro">Macro</a></li>
+    <li><a href="#industry">Industry</a></li>
+    <li><a href="#comp">Competitive</a></li>
+    <li><a href="#biz">Business</a></li>
+    <li><a href="#ma">M&A</a></li>
+    <li><a href="#fin">Financials</a></li>
+    <li><a href="#credit">Credit</a></li>
+    <li><a href="#esg">ESG</a></li>
+    <li><a href="#val">Valuation</a></li>
+    <li><a href="#why">Why Now</a></li>
+    <li><a href="#risk">Risks</a></li>
+  </ul>
+  <div class="nr">
+    <a href="index.html" style="display:inline-flex;align-items:center;gap:5px;font-family:var(--fm);font-size:var(--txs);color:var(--tmt);text-decoration:none;padding:4px 10px;border:1px solid var(--bd);border-radius:20px;white-space:nowrap;transition:color var(--tr),border-color var(--tr)" onmouseover="this.style.color='var(--el)';this.style.borderColor='var(--el)'" onmouseout="this.style.color='var(--tmt)';this.style.borderColor='var(--bd)'">← Story</a>
+    <div class="np"><strong id="live-price-nav">$88.69</strong> · <span id="live-date-nav">Apr 3, 2026</span> <span id="live-change-nav" style="font-size:.7em"></span></div>
+    <a href="https://www.linkedin.com/in/shao-chen-hsiao" target="_blank" rel="noopener" class="li-btn" title="ShaoChen Hsiao on LinkedIn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+    </a>
+    <a href="ITRI_ShaoChen_Hsiao.pdf" onclick="dlPDF(event)" class="pdf-btn">
+      <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 1v7M3.5 5l3 3 3-3M2 10h9" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      PDF
+    </a>
+  </div>
+</nav>
+
+<main>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hi">
+    <svg class="bolt-bg" viewBox="0 0 200 320" fill="none"><polygon points="120,0 40,140 100,140 80,320 160,180 100,180" fill="#0066cc"/></svg>
+
+    <!-- ── VERDICT FIRST — reader knows everything in 10 seconds ── -->
+    <div style="display:flex;flex-wrap:wrap;gap:clamp(1.5rem,3vw,3rem);align-items:flex-start;margin-bottom:clamp(1.5rem,3vh,2.5rem)">
+
+      <!-- Left: The call -->
+      <div style="flex:1;min-width:240px">
+        <!-- Real Itron logo + BUY badge on same row -->
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:clamp(.8rem,1.5vh,1.4rem)">
+          <svg viewBox="0 0 282 130.53" height="40" xmlns="http://www.w3.org/2000/svg" aria-label="Itron" style="flex-shrink:0"><polygon fill="#FFC844" points="174.49,20.75 165.34,76.42 222.99,11.83"/><path fill="#D02C2F" d="M186.43,62.25l-11.92,13.36c4.17,3.2,7.01,8.28,7.01,13.95c0,9.7-7.87,17.57-17.57,17.57c-9.7,0-17.57-7.87-17.57-17.57c0-8.06,5.81-14.78,13.21-16.85l3.04-18.5c-18.78,0.88-34.1,16.35-34.1,35.35c0,19.56,15.86,35.42,35.42,35.42s35.42-15.86,35.42-35.42C199.37,78.62,194.22,68.75,186.43,62.25z"/><path fill="#D02C2F" d="M63.37,37.12l-19.26,3.51V58.1h-9.48v15.99h9.48v22.62c0,20.74,8.94,26.26,24.02,26.21c1.89-0.01,8.36-0.01,8.36-0.01l-0.02-19.77c0,0-6.6,0.18-8.16-0.52c-3.15-1.42-4.91-3.59-4.91-7.19c0-0.01-0.01-21.3-0.01-21.3h13.09v-0.17V58.1H63.37V37.12z"/><polygon fill="#D02C2F" points="7.57,33.86 7.57,122.9 27.11,122.9 27.11,30.27"/><path fill="#D02C2F" d="M123.07,54.87c-7.81,0.08-14.56,2.27-19.99,8.84l0-9.18l-14.21,2.61L84,58.07v64.83l19.13,0.02V88.63c0.01-0.68,0.01-3.01,0.01-3.54c0-7.95,6.44-14.18,14.39-14.39c2.35-0.06,5.75,0.51,7.26,1.33c3.58-8.72,11.41-15.04,11.41-15.04C132.18,55.21,128.31,54.82,123.07,54.87z"/><path fill="#D02C2F" d="M246.01,55.03c-7.81,0.06-14.74,2.87-19.92,9.01l-0.03-9.55L206.94,58v64.92h19.13V88.78c0.01-0.68,0.01-3.01,0.01-3.54c0-7.95,6.44-14.39,14.39-14.39c7.95,0,14.39,6.44,14.39,14.39c0,0.19,0.04,1.93,0.04,2.66v34.98h19.53V87.76C274.38,62.74,262.73,54.91,246.01,55.03z"/></svg>
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <div style="background:var(--gn);color:#fff;border-radius:6px;padding:4px 14px;font-family:var(--fm);font-size:clamp(.72rem,.68rem+.25vw,.88rem);font-weight:700;letter-spacing:.06em;width:fit-content">INITIATE · BUY</div>
+            <div style="font-family:var(--fm);font-size:var(--txs);color:var(--tmt)">Equity Research · April 3, 2026 · NASDAQ: ITRI</div>
+          </div>
+        </div>
+
+        <!-- One-line thesis -->
+        <p style="font-size:clamp(1rem,1.4vw,1.2rem);color:var(--tm);line-height:1.55;max-width:46ch;margin-bottom:clamp(.8rem,1.5vh,1.2rem)">
+          The market prices Itron as a <strong>cyclical hardware vendor</strong> at 13.6× P/E.<br>
+          It is a <strong>recurring-revenue grid intelligence platform</strong> — $381M FCF, 20% ARR growth, $4.5B contracted backlog — none of which is priced in.
+        </p>
+
+        <!-- How much to buy -->
+        <div style="background:var(--el1);border:1px solid rgba(0,102,204,.2);border-left:4px solid var(--el);border-radius:var(--r);padding:12px 16px;margin-bottom:1.2rem;display:inline-block">
+          <div style="font-family:var(--fm);font-size:var(--txs);color:var(--el);letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px">Position vs IWR Benchmark</div>
+          <div style="font-family:var(--fd);font-weight:900;font-size:clamp(1.4rem,2.5vw,2rem);letter-spacing:-.03em;color:var(--tx)">3–5% <span style="font-size:.5em;font-weight:400;color:var(--tmt)">of portfolio</span></div>
+          <div style="font-size:var(--txs);color:var(--tmt);margin-top:3px">IWR current weight: <strong style="color:var(--rd)">0.00%</strong> — not yet in index · asymmetric entry</div>
+        </div>
+      </div>
+
+      <!-- Right: Price targets -->
+      <div style="flex-shrink:0">
+        <div style="background:var(--s0);border:1px solid var(--bd);border-radius:var(--rl);overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.07);min-width:200px">
+          <div style="padding:16px 20px;border-bottom:1px solid var(--bd)">
+            <div style="font-family:var(--fm);font-size:var(--txs);color:var(--tmt);margin-bottom:4px">Current Price</div>
+            <div id="live-price-hero" style="font-family:var(--fd);font-weight:900;font-size:clamp(1.6rem,3vw,2.4rem);letter-spacing:-.04em;color:var(--tx)">$88.69</div>
+            <div style="font-size:var(--txs);color:var(--rd)">−37% from 52-week high · entry point</div>
+          </div>
+          <div style="padding:16px 20px;border-bottom:1px solid var(--bd);background:linear-gradient(135deg,var(--gn1),#fff)">
+            <div style="font-family:var(--fm);font-size:var(--txs);color:var(--gn);margin-bottom:4px">12-Month Target</div>
+            <div style="font-family:var(--fd);font-weight:900;font-size:clamp(1.8rem,3.5vw,2.8rem);letter-spacing:-.04em;color:var(--gn)">$155</div>
+            <div style="font-size:var(--txs);color:var(--gn);font-weight:600">+74.8% upside</div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--bd)">
+            <div style="padding:12px 14px;background:var(--s0)">
+              <div style="font-family:var(--fm);font-size:.65rem;color:var(--tmt);margin-bottom:2px">P/E</div>
+              <div style="font-family:var(--fd);font-weight:900;font-size:1.1rem;color:var(--tx)">13.6×</div>
+              <div style="font-size:.65rem;color:var(--tmt)">Peers: 30.9×</div>
+            </div>
+            <div style="padding:12px 14px;background:var(--s0)">
+              <div style="font-family:var(--fm);font-size:.65rem;color:var(--tmt);margin-bottom:2px">FCF Yield</div>
+              <div style="font-family:var(--fd);font-weight:900;font-size:1.1rem;color:var(--el)">9.6%</div>
+              <div style="font-size:.65rem;color:var(--tmt)">$381M FY2025</div>
+            </div>
+            <div style="padding:12px 14px;background:var(--s0)">
+              <div style="font-family:var(--fm);font-size:.65rem;color:var(--tmt);margin-bottom:2px">ARR</div>
+              <div style="font-family:var(--fd);font-weight:900;font-size:1.1rem;color:var(--gn)">$368M</div>
+              <div style="font-size:.65rem;color:var(--tmt)">+20% YoY</div>
+            </div>
+            <div style="padding:12px 14px;background:var(--s0)">
+              <div style="font-family:var(--fm);font-size:.65rem;color:var(--tmt);margin-bottom:2px">Backlog</div>
+              <div style="font-family:var(--fd);font-weight:900;font-size:1.1rem;color:var(--am)">$4.5B</div>
+              <div style="font-size:.65rem;color:var(--tmt)">69% of 3yr rev.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Why in 3 bullets -->
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1.5rem">
+      <div style="background:var(--s0);border:1px solid var(--bd);border-top:3px solid var(--el);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column">
+        <div style="font-family:var(--fm);font-size:.65rem;color:var(--el);text-transform:uppercase;letter-spacing:.07em;margin-bottom:5px">Why mispriced</div>
+        <div style="font-size:var(--txs);color:var(--tm);line-height:1.5;flex:1">Market anchored to 2022 FCF trough ($5M). Reality: <strong>$381M FCF</strong> (76× growth) + new AI segment guiding <strong>$65M FY2026</strong> from $3M in 60 days. Multiple hasn't moved.</div>
+      </div>
+      <div style="background:var(--s0);border:1px solid var(--bd);border-top:3px solid var(--gn);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column">
+        <div style="font-family:var(--fm);font-size:.65rem;color:var(--gn);text-transform:uppercase;letter-spacing:.07em;margin-bottom:5px">Why now</div>
+        <div style="font-size:var(--txs);color:var(--tm);line-height:1.5;flex:1">Stock −37% from high. Q1 earnings Apr 30. <strong>SPARK $614M Topic 2</strong> awards Aug 2026. <strong>Russell Midcap inclusion chance — December 2026 ETF window.</strong></div>
+      </div>
+      <div style="background:var(--s0);border:1px solid var(--bd);border-top:3px solid var(--am);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column">
+        <div style="font-family:var(--fm);font-size:.65rem;color:var(--am);text-transform:uppercase;letter-spacing:.07em;margin-bottom:5px">Downside protection</div>
+        <div style="font-size:var(--txs);color:var(--tm);line-height:1.5;flex:1">Bear case: <strong>−5.4% only</strong>. 9.6% FCF yield is the real floor. 5-to-1 bull/bear asymmetry at current price.</div>
+      </div>
+    </div>
+
+    <a href="ITRI_ShaoChen_Hsiao.pdf" onclick="dlPDF(event)" class="pdf-hero">
+      <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M7.5 1v9M4 6.5l3.5 3.5L11 6.5M2 12h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Download Full Report PDF — 40 pages + Appendices A–I
+    </a>
+  </div>
+</section>
+
+<!-- 01 RECOMMENDATION -->
+<section id="rec" class="sec">
+  <span class="sn">01 — Recommendation</span>
+  <h2 class="st">The Call & Market Error</h2>
+  <p class="ss">The investment conclusion, the mechanism, and the variant perception consensus is missing.</p>
+  <div class="card hl-gn">
+    <span class="ct">The Call — One Sentence</span>
+    <div class="cb">The market prices Itron as a cyclical hardware vendor at <strong>13.6× P/E</strong>. It is a recurring-revenue grid intelligence platform generating <strong>$381M FCF at 9.6% yield</strong>, growing ARR at 20%, with a <strong>$4.5B contracted backlog</strong>. That mispricing is the trade. <em style="color:var(--tmt);font-size:.92em">AI = option value, not the buy thesis. Bought on FCF yield + SaaS re-rating. NVIDIA/Urbint upside is unmodelled.</em></div>
+  </div>
+  <div class="card hl-el">
+    <span class="ct">Mechanism & Evidence</span>
+    <div class="cb">Itron's 100M+ deployed endpoints generate proprietary grid-edge data no competitor can replicate. As utilities convert hardware contracts to software subscriptions (Outcomes segment), gross margins expand mechanically — 28.9% (2021) → 37.5% (2025). CB Insights confirms: AMI competitors raised $0 VC in 2024. PitchBook confirms: Itron's top AI competitor has $20.5M revenue vs Itron's $360M Outcomes segment.</div>
+  </div>
+  <div class="card" style="border-left:4px solid var(--bd2);background:linear-gradient(135deg,var(--s1),#fff)">
+    <span class="ct" style="color:var(--tmt)">Variant Perception</span>
+    <div class="cb"><strong>Consensus: revenue headwind is structural.</strong> Reality: FY2025 revenue decline (-2.8% YoY) reflects intentional exit from low-margin legacy hardware in EMEA — not demand weakness. US & Canada (82% of revenue) grew at +8.9% CAGR. The $4.5B backlog covers 69% of 3-year revenue forecasts before a single new order is booked.</div>
+  </div>
+  <div class="acc-wrap">
+    <button class="acc-btn" onclick="tog(this)"><span>Bear Arguments & Rebuttals</span><span class="acc-arrow">▾</span></button>
+    <div class="acc-body">
+      <div class="tw"><table>
+        <thead><tr><th>Bear Argument</th><th>Rebuttal</th></tr></thead>
+        <tbody>
+          <tr><td>Revenue declined 4 consecutive quarters</td><td>Backlog GREW — this is timing, not demand. Book-to-bill 1.29× in Q4.</td></tr>
+          <tr><td>2026 EPS guided -15% YoY</td><td>Entirely $0.38 interest income loss from cash deployment. Underlying FCF flat-to-up.</td></tr>
+          <tr><td>$850M M&A integration risk</td><td>Acquired at 35% discount to private valuations. 70% gross margins. Founders retained.</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 THESIS -->
+<section id="thesis" class="sec">
+  <span class="sn">02 — Investment Thesis</span>
+  <h2 class="st">Five Independent Pillars</h2>
+  <p class="ss">Any two of these are sufficient to justify the position. All five are simultaneously true.</p>
+  <div class="pills">
+    <div class="pill"><div class="pn">01</div><div><div class="pt">Hardware-to-SaaS transition is structurally underway</div><div class="pe">ARR $368M (+20% YoY). Gross margin 37.5% (+860bps in 5yr). Outcomes backlog $1B+. The economic model has already changed.</div></div><div class="pg">Market still applies 14× hardware P/E to a business with SaaS-level gross margin expansion. SaaS comps trade at 25–40×.</div></div>
+    <div class="pill"><div class="pn">02</div><div><div class="pt">$4.5B backlog = 69% of next 3 years' revenue contracted</div><div class="pe">12-month backlog $1.63B vs FY2026E revenue $2.43B. Revenue is not a forecast — it is a delivery schedule.</div></div><div class="pg">Consensus treats revenue as uncertain. 69% is already contracted. The risk is execution, not demand.</div></div>
+    <div class="pill"><div class="pn">03</div><div><div class="pt">Competitive moat is 100× larger than consensus believes</div><div class="pe">CB Insights: AMI competitors raised $0 VC in 2024. PitchBook: Amperon (top AI competitor) has $20.5M revenue. Landis+Gyr revenue below its 2017 IPO level.</div></div><div class="pg">AI disruption thesis requires a competitor that is 17× smaller than the segment it claims to disrupt.</div></div>
+    <div class="pill"><div class="pn">04</div><div><div class="pt">FCF inflection is real, compounding, and unpriced</div><div class="pe">FCF: $5M (2022) → $208M (2024) → $381M (2025). 9.6% FCF yield. Net leverage 0.6×. No debt until 2032.</div></div><div class="pg">Investors anchored to 2022 trough. The 76× FCF growth in three years is not in any multiple.</div></div>
+    <div class="pill"><div class="pn">05</div><div><div class="pt">Macro tailwinds are non-discretionary regulated infrastructure</div><div class="pe">Statista: US utility CAPEX $202.8B in 2026. Data center demand quadruples by 2030. SPARK $614M Topic 2 (smart grid/AMI) — awards Aug 2026. NERC-CIP compliance is not optional.</div></div><div class="pg">Viewed as cyclical. It is regulated infrastructure spend with mandatory compliance drivers utilities cannot pause.</div></div>
+  </div>
+</section>
+
+<!-- 03 MACRO -->
+<section id="macro" class="sec">
+  <span class="sn">03 — Macro Environment</span>
+  <h2 class="st">Strongest Utility Cycle in US History</h2>
+  <p class="ss">Five converging forces creating a structural multi-year tailwind. $1.1 trillion in planned utility capex through 2029.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Force</th><th>Scale</th><th>Timeline</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr class="rh"><td><strong>US Utility CapEx Supercycle</strong></td><td class="mn">$1.1T planned 2025–2029; $202.8B in 2026 alone</td><td class="mn">2025–2029</td><td class="tm2">EEI / Statista</td></tr>
+      <tr><td>Electricity Demand Growth</td><td class="mn">4-yr consecutive growth; fastest since 2000</td><td class="mn">2024–2027+</td><td class="tm2">EIA</td></tr>
+      <tr class="rh"><td><strong>Data Center Power Demand</strong></td><td class="mn">50.5 GW → 134.4 GW; 11.7% of US demand by 2030</td><td class="mn">2024–2030</td><td class="tm2">S&amp;P Global / Statista</td></tr>
+      <tr><td>Federal Infrastructure</td><td class="mn">$73B IIJA energy; $614M DOE SPARK Topic 2 smart grid</td><td class="mn">2022–2030</td><td class="tm2">DOE</td></tr>
+      <tr><td>Grid Aging</td><td class="mn">Avg US transformer age 40+ years</td><td class="mn">Ongoing</td><td class="tm2">Goldman Sachs</td></tr>
+    </tbody>
+  </table></div>
+  <div class="acc-wrap">
+    <button class="acc-btn" onclick="tog(this)"><span>Annual Incremental Revenue from Macro Tailwinds</span><span class="acc-arrow">▾</span></button>
+    <div class="acc-body">
+      <div class="tw"><table>
+        <thead><tr><th>Year</th><th>Incremental Revenue</th><th>Key Driver</th></tr></thead>
+        <tbody>
+          <tr><td class="mn">FY2026</td><td class="mn tg">+$0–20M</td><td>SPARK utility awards Aug 2026 (H2); utilities procure Itron equipment late 2026</td></tr>
+          <tr><td class="mn">FY2027</td><td class="mn tg">+$60–100M</td><td>SPARK Topic 2 procurement ramps; data center grid buildout accelerating</td></tr>
+          <tr><td class="mn">FY2028</td><td class="mn tg">+$120–180M</td><td>Full AMI 2.0 replacement cycle; AI-powered grid analytics at scale</td></tr>
+          <tr><td class="mn">FY2029</td><td class="mn tg">+$150–200M</td><td>Compound effect: installed base grows → more SaaS revenue per endpoint</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <button class="acc-btn" onclick="tog(this)"><span>Federal Spending Risk — Nuanced Assessment</span><span class="acc-arrow">▾</span></button>
+    <div class="acc-body">
+      <div class="tw"><table>
+        <thead><tr><th>Program</th><th>Size</th><th>Status</th><th>Risk to ITRI</th></tr></thead>
+        <tbody>
+          <tr class="rh"><td><strong>DOE SPARK Topic 2</strong></td><td class="mn">$614M / 25–40 awards of $10–50M</td><td class="mn tg">Awards Aug 2026; utilities apply, then procure Itron equipment</td><td>UPSIDE — no sell-side model has quantified revenue. $1.28B of SPARK goes to reconductoring (not Itron).</td></tr>
+          <tr><td>FY2026 DOE Grid Deployment</td><td class="mn">$25M (down 58%)</td><td class="mn tr2">Annual cut by Trump/DOGE</td><td>LOW — affects discretionary grants, not regulated utility capex</td></tr>
+          <tr class="rg"><td><strong>Private Utility CapEx (EEI)</strong></td><td class="mn">$1.1T / 2025–2029</td><td class="mn tg">ACCELERATING</td><td>LOW — Rate-base regulated capex is non-discretionary</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 INDUSTRY -->
+<section id="industry" class="sec">
+  <span class="sn">04 — Industry & Regulatory</span>
+  <h2 class="st">Non-Discretionary Grid Intelligence Spend</h2>
+  <p class="ss">Smart metering is driven by regulatory mandates, not economic cycles. AMI 2.0 replacement just beginning — $20B gross opportunity 2025–2035.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Market</th><th>2024</th><th>2030E</th><th>CAGR</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td>Global Smart Meter</td><td class="mn">$26.4B</td><td class="mn tg">$46.1B</td><td class="mn te">9.8%</td><td class="tm2">Research and Markets</td></tr>
+      <tr><td>US AMI Market</td><td class="mn">~$6B</td><td class="mn tg">~$11B</td><td class="mn te">~10%</td><td class="tm2">Mordor Intelligence</td></tr>
+      <tr class="rh"><td><strong>Edge Analytics (Itron Outcomes TAM)</strong></td><td class="mn">$1.18B</td><td class="mn tg">$5B+</td><td class="mn te">36%</td><td class="tm2">Statista / Frost &amp; Sullivan</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 05 COMPETITIVE -->
+<section id="comp" class="sec">
+  <span class="sn">05 — Competitive Landscape</span>
+  <h2 class="st">Dominant Position, Weakening Field</h2>
+  <p class="ss">Landis+Gyr is posting $189M losses. Honeywell Elster exited. No competitor offers Itron's full hardware-to-AI stack.</p>
+  <div class="pg2">
+    <div class="pc"><div class="ps">PitchBook · Landis+Gyr · Mar 2026</div><div class="pf">TTM revenue $1,625.8M — below its 2017 IPO revenue of $1,737M. FY2024 net loss: $189M.</div><div class="pi">The "duopoly" is not a duopoly of equals. Itron grew from $1.98B → $2.44B (2021–2024). Itron is winning an increasingly uncontested market.</div></div>
+    <div class="pc"><div class="ps">CB Insights + PitchBook · AI Competitors</div><div class="pf">Amperon: $20.5M TTM revenue, 100 employees. AMI startups raised $0 VC in 2024.</div><div class="pi">Itron's Outcomes segment ($360M) is 17× larger than its most-funded AI competitor. The AI disruption bear thesis is structurally impossible at the required scale.</div></div>
+  </div>
+  <div class="acc-wrap">
+    <button class="acc-btn" onclick="tog(this)"><span>Full Competitor Analysis</span><span class="acc-arrow">▾</span></button>
+    <div class="acc-body">
+      <div class="tw"><table>
+        <thead><tr><th>Competitor</th><th>Revenue</th><th>Weakness</th><th>vs ITRI</th></tr></thead>
+        <tbody>
+          <tr><td>Landis+Gyr</td><td class="mn">~$1.6B</td><td class="tr2">$189M loss; declining revenue below 2017 IPO</td><td>ITRI: profitable, full-stack, growing</td></tr>
+          <tr><td>Xylem/Sensus</td><td class="mn">$9.0B</td><td>Metering non-core; water-focused</td><td>ITRI: metering is the core</td></tr>
+          <tr><td>Honeywell/Elster</td><td class="mn">$36B+</td><td class="tr2">Exited metering hardware 2024</td><td>ITRI: field clear</td></tr>
+          <tr><td>Amperon (AI)</td><td class="mn">$20.5M</td><td class="tr2">VC-backed, pre-scale, $0 new funding 2024</td><td>ITRI Outcomes: 17× larger</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <button class="acc-btn" onclick="tog(this)"><span>AI Moat — Four Pillars (CB Insights)</span><span class="acc-arrow">▾</span></button>
+    <div class="acc-body">
+      <div class="tw"><table>
+        <thead><tr><th>Pillar</th><th>What It Is</th><th>Durability</th></tr></thead>
+        <tbody>
+          <tr class="rh"><td><strong>Proprietary Data</strong></td><td>100M+ endpoints generating real-time grid telemetry — no competitor can access this</td><td>Permanent</td></tr>
+          <tr><td>Trained Models</td><td>AI models trained on actual utility incident records over 10+ years</td><td>10+ years</td></tr>
+          <tr><td>Network Effects</td><td>More endpoints → better AI → more customers → more endpoints</td><td>Strengthens over time</td></tr>
+          <tr><td>NERC-CIP Lock-In</td><td>Itron's network IS the OT security perimeter; replacing = rebuilding compliance (multi-year, $100M+)</td><td>Regulatory (permanent)</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 BUSINESS -->
+<section id="biz" class="sec">
+  <span class="sn">06 — Business Description</span>
+  <h2 class="st">Four Interlocking Revenue Layers</h2>
+  <p class="ss">Hardware → Network → SaaS → AI. Each layer depends on the prior. Together they form a full-stack moat that takes decades to replicate.</p>
+  <div class="sf">
+    <div class="sg"><div class="snm">Device Solutions</div><div class="sp">19% · $447M</div><div class="sr">$447M</div><div class="sd">Hardware + sensors. Creates 10–20 year installed base lock-in. 100M+ endpoints globally.</div><div class="sgr neg">−12.5% YoY (planned EMEA exit)</div></div>
+    <div class="sg"><div class="snm">Networked Solutions</div><div class="sp">66% · $1,563M</div><div class="sr">$1,563M</div><div class="sd">Communications network. 30.2% op margin. Data highway for grid intelligence.</div><div class="sgr neg">−3.7% YoY</div></div>
+    <div class="sg"><div class="snm">Outcomes (SaaS)</div><div class="sp">15% · $360M</div><div class="sr">$360M</div><div class="sd">ARR $368M (+20%). Analytics, demand response, grid optimization. Pure recurring revenue.</div><div class="sgr pos">+22.0% YoY ↑</div></div>
+    <div class="sg"><div class="snm">Resiliency (AI)</div><div class="sp">&lt;1% · New</div><div class="sr">$3M</div><div class="sd">Urbint + LocusView AI. Predictive failure prevention. ~70% gross margins.</div><div class="sgr pos">NEW — $65–70M guide FY2026 ↑</div></div>
+  </div>
+</section>
+
+<!-- 07 M&A -->
+<section id="ma" class="sec">
+  <span class="sn">07 — M&A Rationale</span>
+  <h2 class="st">Two AI Acquisitions at 35% Discount</h2>
+  <p class="ss">$850M total. Both acquired below private market valuations. Combined FY2026 guidance: $65–70M at ~70% gross margins.</p>
+  <div class="mag">
+    <div class="mac"><div class="man">Urbint</div><div class="map">Acquired Oct 2025 · $325M · AI predictive risk management</div>
+      <div class="mr"><span class="mk">Price vs. last val</span><span class="mv ok">$325M vs $500M (35% discount)</span></div>
+      <div class="mr"><span class="mk">Gross Margin</span><span class="mv ok">~70%</span></div>
+      <div class="mr"><span class="mk">National Grid Partners (CB Insights)</span><span class="mv">Investor + anchor customer simultaneously</span></div>
+      <div class="mr"><span class="mk">Stock reaction</span><span class="mv">−2.6% then recovered to 52-wk high Oct 24</span></div>
+    </div>
+    <div class="mac"><div class="man">LocusView</div><div class="map">Acquired Nov 2025 · $525M · Digital construction management</div>
+      <div class="mr"><span class="mk">TAM</span><span class="mv">$100B+/yr utility capex project management</span></div>
+      <div class="mr"><span class="mk">Gross Margin</span><span class="mv ok">~70%</span></div>
+      <div class="mr"><span class="mk">Key metric</span><span class="mv">Project close-out 7 hours → 12 minutes</span></div>
+      <div class="mr"><span class="mk">VC backer</span><span class="mv">Israeli VC (Elron Electronic)</span></div>
+    </div>
+  </div>
+  <div class="card hl-gn">
+    <span class="ct">CB Insights — National Grid Partners Triple Role (Non-Consensus Insight)</span>
+    <div class="cb">National Grid Partners is the <strong>only utility with a CVC in Silicon Valley</strong>. It backed Urbint's $35M Series C (Oct 2024), was Urbint's anchor customer (35% more hazards identified, 44% more safety controls), and is Itron's own strategic customer. When Itron acquired Urbint, the buyer's anchor customer was the seller's lead investor. <strong>This is the most de-risked acquisition structure possible.</strong></div>
+  </div>
+  <div class="acc-wrap">
+    <button class="acc-btn" onclick="tog(this)"><span>M&A Downside Stress Test — What Happens If Integration Fails</span><span class="acc-arrow">▾</span></button>
+    <div class="acc-body">
+      <div class="tw"><table>
+        <thead><tr><th>Scenario</th><th>Resiliency Revenue</th><th>Value Destroyed</th><th>Impact on Thesis</th></tr></thead>
+        <tbody>
+          <tr class="rg"><td><strong>Base case</strong></td><td class="mn tg">$65–70M FY2026</td><td class="mn">None</td><td>AI optionality confirmed; re-rating catalyst intact</td></tr>
+          <tr><td>Slow integration</td><td class="mn">$30–40M FY2026</td><td class="mn">$100–150M goodwill impairment risk</td><td>Thesis delayed 2–3 quarters; position review but not exit</td></tr>
+          <tr class="rh"><td><strong>Integration failure</strong></td><td class="mn tr2">&lt;$10M FY2026</td><td class="mn tr2">$200–300M write-down likely; $850M acquisition = value destruction at ~$580M</td><td><strong>Exit trigger. Founders left. Revenue not transferring.</strong></td></tr>
+        </tbody>
+      </table></div>
+      <div class="card hl-rd" style="margin-top:10px">
+        <span class="ct">What Has to Go Wrong</span>
+        <div class="cb">LocusView closed January 2026 — only ~4 months of combined operation at time of writing. Urbint's AI is trained on utility-specific incident data that is contractually owned by each utility customer. If customers do not consent to data sharing post-acquisition, the AI moat evaporates. If founders depart, the institutional knowledge in the model architecture leaves with them. Monitor Q1 2026 Resiliency revenue as the single most important validation data point.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 FINANCIALS -->
+<section id="fin" class="sec">
+  <span class="sn">08 — Financial Analysis</span>
+  <h2 class="st">Five-Year Transformation in Numbers</h2>
+  <p class="ss">FCF grew 76× in three years. ARR doubled. New AI segment: $3M in first 60 days → guides $65M FY2026 at 70% margins. None of this is in the 13.6× multiple.</p>
+  <div class="cg">
+    <div class="cb2"><div class="cl">Free Cash Flow ($M) — 76× growth since 2022</div><div class="ca"><canvas id="fcf"></canvas></div></div>
+    <div class="cb2"><div class="cl">Gross Margin (%) — SaaS mix driving expansion</div><div class="ca"><canvas id="gm"></canvas></div></div>
+    <div class="cb2"><div class="cl">Annual Recurring Revenue ($M)</div><div class="ca"><canvas id="arr"></canvas></div></div>
+    <div class="cb2"><div class="cl">Geographic Revenue — FY2020 vs FY2024 ($M)</div><div class="ca"><canvas id="geo"></canvas></div></div>
+    <div class="cb2 wide"><div class="cl">Segment Revenue ($M) — Outcomes SaaS Gaining Share</div><div class="ca t"><canvas id="seg"></canvas></div></div>
+  </div>
+  <div class="tw"><table>
+    <thead><tr><th>Metric</th><th>FY2021</th><th>FY2022</th><th>FY2023</th><th>FY2024</th><th>FY2025</th><th>FY2026E</th><th>FY2027E</th></tr></thead>
+    <tbody>
+      <tr><td>Revenue ($M)</td><td class="mn">$1,982</td><td class="mn">$1,796</td><td class="mn">$2,174</td><td class="mn">$2,441</td><td class="mn">$2,367</td><td class="mn tm2">$2,429E</td><td class="mn tm2">$2,596E</td></tr>
+      <tr><td>Gross Margin</td><td class="mn">28.9%</td><td class="mn">29.1%</td><td class="mn">32.8%</td><td class="mn">34.4%</td><td class="mn tg">37.5%</td><td class="mn tm2">38.5%E</td><td class="mn tm2">39.3%E</td></tr>
+      <tr><td>GAAP EPS</td><td class="mn tr2">−$1.83</td><td class="mn tr2">−$0.22</td><td class="mn">$2.11</td><td class="mn">$5.18</td><td class="mn tg">$6.51</td><td class="mn tm2">$5.38E</td><td class="mn tm2">$7.06E</td></tr>
+      <tr class="rg"><td><strong>FCF ($M)</strong></td><td class="mn">$120</td><td class="mn tr2">$5</td><td class="mn">$98</td><td class="mn">$208</td><td class="mn tg"><strong>$381</strong></td><td class="mn tm2">$310E</td><td class="mn tm2">$350E</td></tr>
+      <tr><td>ARR ($M)</td><td class="mn tm2">—</td><td class="mn">~$200</td><td class="mn">~$255</td><td class="mn">~$307</td><td class="mn tg">$368</td><td class="mn tm2">$430E</td><td class="mn tm2">$500E</td></tr>
+      <tr><td>EBITDA ($M)</td><td class="mn">$121</td><td class="mn">$85</td><td class="mn">$227</td><td class="mn">$321</td><td class="mn tg">$383</td><td class="mn tm2">$437E</td><td class="mn tm2">$489E</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 09 CREDIT -->
+<section id="credit" class="sec">
+  <span class="sn">09 — Credit Analysis</span>
+  <h2 class="st">Near-Investment Grade, Zero Cash Interest</h2>
+  <p class="ss">0% convertible note structure. Net debt $249M on $381M FCF. No refinancing risk until 2032.</p>
+  <div class="cr">
+    <div class="cc"><div class="ccl">Net Debt</div><div class="ccv ok">$249M</div><div class="ccn">vs $381M FCF — repaid in &lt;1yr</div></div>
+    <div class="cc"><div class="ccl">Net Debt/EBITDA</div><div class="ccv ok">0.69×</div><div class="ccn">Very low leverage</div></div>
+    <div class="cc"><div class="ccl">EBITDA/Interest</div><div class="ccv ok">16.2×</div><div class="ccn">Very strong coverage</div></div>
+    <div class="cc"><div class="ccl">Cash Coupon</div><div class="ccv ok">0.00%</div><div class="ccn">Saves ~$80M/yr vs BB+ rate</div></div>
+  </div>
+</section>
+
+<!-- 10 ESG -->
+<section id="esg" class="sec">
+  <span class="sn">10 — ESG Analysis</span>
+  <h2 class="st">ESG as Structural Demand Driver, Not Compliance</h2>
+  <p class="ss">The investment-relevant question is not whether Itron is ESG-compliant — it is whether ESG mandates create structural demand for Itron's products. The answer is yes, and the mechanism is specific.</p>
+
+  <div class="card hl-el" style="margin-bottom:1.2rem">
+    <span class="ct">The Investment-Relevant ESG Argument</span>
+    <div class="cb">Utility regulators in 30+ US states require decarbonisation reporting. AMI systems are the primary data source for utility Scope 3 emissions tracking — every kWh measured by an Itron smart meter is data that a utility needs for ESG compliance. As reporting mandates tighten, utilities that have not yet deployed AMI 2.0 face regulatory risk. <strong>This makes Itron's product non-optional for utilities trying to meet ESG disclosure requirements.</strong> It is a compliance pull, not a marketing push.</div>
+  </div>
+
+  <div class="esg-g">
+    <div class="esg-c"><div class="ei">📊</div><div class="ev">MSCI AA</div><div class="ed">"Leader" tier. Relevant because major ESG-mandate funds (PIMCO, BlackRock) are forced buyers of AA+ companies. Creates a marginal buyer cohort Itron does not currently benefit from given low market cap visibility.</div></div>
+    <div class="esg-c"><div class="ei">⚡</div><div class="ev">7.5M t</div><div class="ed">CO₂ avoided by customers in 2024 (Itron FY2024 Sustainability Report). This is an output metric — demand-side emissions avoided via smart grid optimization, demand response, and outage reduction. Not a marketing number: it is the core product value proposition measured in tonnes.</div></div>
+    <div class="esg-c"><div class="ei">📉</div><div class="ev">&gt;50%</div><div class="ed">Itron's own Scope 1+2 reduction vs 2019 baseline. Target: −58.45% by 2028. SBTi-validated. Sustainalytics Low Risk score (&lt;20): top quartile of technology hardware peers.</div></div>
+  </div>
+</section>
+
+<!-- 11 VALUATION -->
+<section id="val" class="sec">
+  <span class="sn">11 — Valuation</span>
+  <h2 class="st">Three Methods, One Answer: $145–$161</h2>
+  <p class="ss">DCF ($144–149), SOTP ($161), probability-weighted ($155). All three agree: deeply mispriced at $88.69.</p>
+  <div class="sc-grid">
+    <div class="sc bull"><div class="sc-tag">Bull Case</div><div class="sc-prob">25% probability</div><div class="sc-px">$210</div><div class="sc-ret tg">+136.9%</div><div class="sc-d">SaaS re-rating 20×+ P/E + NVIDIA grid-edge AI + Russell Midcap ETF inclusion ($200–400M passive inflows)</div></div>
+    <div class="sc base"><div class="sc-tag">Base Case</div><div class="sc-prob">60% probability</div><div class="sc-px">$145</div><div class="sc-ret" style="color:var(--el)">+63.4%</div><div class="sc-d">DCF: 9.5% WACC, 5% revenue CAGR, 3% terminal growth. Conservative — assumes Itron loses share in a growing market.</div></div>
+    <div class="sc bear"><div class="sc-tag">Bear Case</div><div class="sc-prob">15% probability</div><div class="sc-px">$84</div><div class="sc-ret tr2">−5.4%</div><div class="sc-d">Federal cuts delay SPARK Topic 2 procurement (H2 2026 timeline); ARR growth slows to 10%; Resiliency misses FY2026 guide.</div></div>
+  </div>
+  <div class="wt-row">
+    <div><div class="wl">Probability-Weighted Target Price</div><div class="wn">SOTP: $161/share · DCF: $144–$149 · Risk/reward 9:1 in favor of bulls</div></div>
+    <div class="wp">$155</div><div class="wr">+74.8%</div>
+  </div>
+  <div class="card" style="border-left:4px solid var(--amber);background:var(--am1);margin-bottom:1.5rem">
+    <span class="ct" style="color:var(--am)">DCF Note</span>
+    <div class="cb"><strong>77% of the $6,787M EV is terminal value.</strong> At 2% TGR: ~$125/share. At 4% TGR: ~$165/share. FCF yield (9.6%) and SOTP ($161) are the more tangible anchors.</div>
+  </div>
+  <div class="tw"><table>
+    <thead><tr><th>Metric</th><th>ITRI</th><th>Peer Median</th><th>Discount</th><th>Note</th></tr></thead>
+    <tbody>
+      <tr><td>P/E (TTM)</td><td class="mn">13.6×</td><td class="mn">30.9×</td><td class="mn tr2">−56%</td><td class="tm2" style="font-size:.7rem">NTM peers: BMI 32.5×, XYL 30.9×, ROP 25.3×</td></tr>
+      <tr><td>EV/EBITDA</td><td class="mn">11.1×</td><td class="mn">22.4×</td><td class="mn tr2">−50%</td><td class="tm2" style="font-size:.7rem">EV $4.25B / EBITDA $383M</td></tr>
+      <tr class="rg"><td>FCF Yield</td><td class="mn tg">9.6%</td><td class="mn">~2.5%</td><td class="mn tg">+7.1pp premium</td><td class="tm2" style="font-size:.7rem">$381M FCF / $3.98B market cap</td></tr>
+    </tbody>
+  </table></div>
+  <div class="acc-wrap">
+    <button class="acc-btn" onclick="tog(this)"><span>DCF Detail — WACC, Projections & SOTP</span><span class="acc-arrow">▾</span></button>
+    <div class="acc-body">
+      <div class="tw"><table>
+        <thead><tr><th>Component</th><th>Value</th><th>Source / Note</th></tr></thead>
+        <tbody>
+          <tr><td>Risk-Free Rate</td><td class="mn">4.25%</td><td>10-Year US Treasury Apr 2026</td></tr>
+          <tr><td>Equity Risk Premium</td><td class="mn">5.50%</td><td>Damodaran</td></tr>
+          <tr><td>Beta</td><td class="mn">1.44</td><td>Bloomberg (5yr weekly)</td></tr>
+          <tr class="rh"><td><strong>WACC</strong></td><td class="mn te"><strong>9.5%</strong></td><td>(0.76 × 12.17%) + (0.24 × 1.09% after-tax)</td></tr>
+          <tr><td>Terminal Growth Rate</td><td class="mn">3.0%</td><td>Conservative vs utility sector avg</td></tr>
+          <tr><td>Base FCF Projections</td><td class="mn">$310→$350→$420→$470→$520M</td><td>FY2026E–FY2030E</td></tr>
+          <tr><td>Terminal Value (PV)</td><td class="mn">$5,235M</td><td>$8,244M TV × discount factor</td></tr>
+          <tr class="rg"><td><strong>Base DCF equity value</strong></td><td class="mn tg"><strong>$144/share</strong></td><td>$6,538M ÷ 45.5M basic shares</td></tr>
+          <tr><td>SOTP (Device 8× + Network 12× + SaaS 20×)</td><td class="mn tg">$161/share</td><td>$7,461M equity ÷ 46.3M diluted shares</td></tr>
+          <tr class="rh"><td><strong>Probability-weighted target</strong></td><td class="mn tg"><strong>$155</strong></td><td>Rounded from $152; SPARK Topic 2/NVIDIA upside not in base</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <button class="acc-btn" onclick="tog(this)"><span>Position Sizing — Kelly Criterion vs IWR</span><span class="acc-arrow">▾</span></button>
+    <div class="acc-body">
+      <div class="tw"><table>
+        <thead><tr><th>Sizing Method</th><th>Result</th><th>Note</th></tr></thead>
+        <tbody>
+          <tr><td>Kelly Criterion optimal</td><td class="mn tg">17.8%</td><td>Based on 71.4% expected return, 5-to-1 payoff ratio</td></tr>
+          <tr><td>Conservative (half-Kelly)</td><td class="mn">8.9%</td><td>Recommended for concentrated positions</td></tr>
+          <tr class="rh"><td><strong>Recommended vs IWR</strong></td><td class="mn tg"><strong>3–5%</strong></td><td>IWR current weight: 0.00% — asymmetric entry</td></tr>
+          <tr><td>Stop-loss trigger</td><td class="mn tr2">$80 close (3 weeks)</td><td>OR Q1 revenue &lt;$565M AND ARR growth &lt;12%</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 WHY NOW -->
+<section id="why" class="sec">
+  <span class="sn">12 — Why Now</span>
+  <h2 class="st">Entry Point, Not Catalyst Dependency</h2>
+  <p class="ss">Stock down 37% from its 52-week high. Five specific upcoming events make this the entry point.</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <span class="tl-date">Now · April 2026</span>
+      <div class="tl-card"><p><strong>Stock −37% from $142 52-week high.</strong> Trading at 2022 trough multiples despite 76× FCF growth since 2022. The multiple has not moved. 9.6% FCF yield acts as the real floor — downside is protected.</p></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <span class="tl-date">April 2, 2026</span>
+      <div class="tl-card"><p><strong>Tema Smart Grid ETF raised ITRI position +88.6%.</strong> Specialist smart grid funds do not increase by 88.6% without strong conviction. Smart money validating thesis at maximum pessimism.</p></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <span class="tl-date">April 30, 2026 — Q1 Earnings</span>
+      <div class="tl-card"><p><strong>The single most important data point.</strong> First quarter with Resiliency revenue recognised. If Resiliency &gt;$15M and ARR &gt;$390M, the "revenue declining" narrative breaks permanently. Below $10M = position review. Binary outcome.</p></div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <span class="tl-date">H2 2026 — DOE SPARK Awards</span>
+      <div class="tl-card"><p><strong>DOE SPARK — $614M Topic 2 (Smart Grid). Awards August 2026.</strong> NOFO issued March 12, 2026. $614M Topic 2 funds AMI, sensors, grid monitoring — Itron's direct product set. (Remaining $1.28B funds transmission reconductoring — not Itron.) Utilities win DOE grants, then procure Itron equipment. No sell-side model has quantified the revenue impact. Potential $60–100M incremental FY2027.</p></div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--tmt);box-shadow:0 0 0 3px var(--s2)"></div>
+      <span class="tl-date" style="color:var(--el)">December 2026 — Russell Midcap Inclusion Window</span>
+      <div class="tl-card" style="border-color:rgba(0,102,204,.25);background:var(--el1)">
+        <p style="margin-bottom:10px"><strong>Russell Midcap inclusion — next realistic chance</strong></p>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+          <div style="background:#fff;border:1px solid var(--bd);border-radius:8px;padding:10px 12px;text-align:center">
+            <div style="font-family:var(--fm);font-size:.62rem;color:var(--tmt);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px">Trigger Price</div>
+            <div style="font-family:var(--fd);font-weight:900;font-size:1.2rem;color:var(--el);letter-spacing:-.02em">$97–108</div>
+            <div style="font-size:.65rem;color:var(--tmt)">by Oct 30 Rank Day</div>
+          </div>
+          <div style="background:#fff;border:1px solid var(--bd);border-radius:8px;padding:10px 12px;text-align:center">
+            <div style="font-family:var(--fm);font-size:.62rem;color:var(--tmt);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px">Passive Buying</div>
+            <div style="font-family:var(--fd);font-weight:900;font-size:1.2rem;color:var(--gn);letter-spacing:-.02em">$200–400M</div>
+            <div style="font-size:.65rem;color:var(--tmt)">forced, non-discretionary</div>
+          </div>
+          <div style="background:#fff;border:1px solid var(--bd);border-radius:8px;padding:10px 12px;text-align:center">
+            <div style="font-family:var(--fm);font-size:.62rem;color:var(--tmt);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px">Current IWR Weight</div>
+            <div style="font-family:var(--fd);font-weight:900;font-size:1.2rem;color:var(--rd);letter-spacing:-.02em">0.00%</div>
+            <div style="font-size:.65rem;color:var(--tmt)">not yet included</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 RISKS -->
+<section id="risk" class="sec">
+  <span class="sn">13 — Risks & Falsification</span>
+  <h2 class="st">What Would Make This Thesis Wrong</h2>
+  <p class="ss">These are the only conditions that change the call. Everything else is noise.</p>
+  <div class="risks">
+    <div class="risk"><div class="rt"><strong>Federal spending contraction (DOGE).</strong> SPARK Topic 2 awards delayed (Aug 2026 timeline). $1.9B total program; $614M Topic 2 is the tranche relevant to Itron. IIJA funds are legally obligated — partially protected. Monitor: DOE budget bills Q2 2026.</div><div class="rl2 lh">HIGH</div></div>
+    <div class="risk"><div class="rt"><strong>Resiliency integration miss.</strong> $850M acquisition fails to hit $65–70M FY2026 guide. Monitor: Q1 2026 Resiliency revenue line.</div><div class="rl2 lm">MED</div></div>
+    <div class="risk"><div class="rt"><strong>Revenue inflection delayed beyond H2 2026.</strong> Monitor: 12-month backlog conversion rate.</div><div class="rl2 lm">MED</div></div>
+    <div class="risk"><div class="rt"><strong>EPS optics FY2026.</strong> −15% GAAP EPS decline (interest income loss). Could trigger momentum selling. Monitor: FCF as the real signal.</div><div class="rl2 lm">MED</div></div>
+    <div class="risk"><div class="rt"><strong>NERC-CIP regulatory reversal.</strong> Highly unlikely. If OT security mandates weakened, regulatory switching cost moat softens.</div><div class="rl2 ll">LOW</div></div>
+  </div>
+  <div class="card" style="border-left:4px solid var(--am);background:var(--am1);margin-top:1.5rem;margin-bottom:12px">
+    <span class="ct" style="color:var(--am)">Biggest Risk</span>
+    <div class="cb"><strong>ARR growth decelerates to 8%.</strong> Outcomes reaches ~$500M by 2028 instead of ~$700M. SaaS re-rating doesn't materialise. Stock drifts to <strong>$95–110</strong> — still +7–24% on FCF yield alone. Not broken, just slow. Watch: two consecutive quarters of ARR growth &lt;12%.</div>
+  </div>
+
+  <div class="card hl-rd" style="margin-top:0">
+    <span class="ct">Falsification Criteria — Four Exit Conditions</span>
+    <div class="cb"><strong>(1)</strong> Q1 2026 revenue &lt;$565M AND ARR growth &lt;12%; <strong>(2)</strong> Resiliency revenue &lt;$10M in Q1; <strong>(3)</strong> SPARK Topic 2 awards formally cancelled or deferred beyond 2027; <strong>(4)</strong> Three consecutive weekly closes below $80.</div>
+  </div>
+  <div class="acc-wrap">
+    <button class="acc-btn" onclick="tog(this)"><span>Bloomberg Analyst Consensus — April 2, 2026</span><span class="acc-arrow">▾</span></button>
+    <div class="acc-body">
+      <p style="font-size:var(--txs);color:var(--tmt);margin-bottom:14px">13 active analysts · Rating <strong>4.69/5.0</strong> · 84.6% Buy/OW · 15.4% Hold · 0% Sell · Avg PT <strong>$136.80</strong> · Our $155 target is above Bloomberg consensus — this IS the non-consensus call.</p>
+      <div class="analyst-grid">
+        <div class="ag"><div class="ag-firm">TD Cowen</div><div class="ag-detail">Buy · <span class="ag-pt">$145</span> · Mar 27, 2026</div></div>
+        <div class="ag"><div class="ag-firm">BNP Paribas</div><div class="ag-detail">Outperform · <span class="ag-pt">$150</span> · Mar 23, 2026</div></div>
+        <div class="ag"><div class="ag-firm">Roth Capital</div><div class="ag-detail">Buy · <span class="ag-pt">$150</span> · Feb 17, 2026</div></div>
+        <div class="ag"><div class="ag-firm">JP Morgan</div><div class="ag-detail">Overweight · <span class="ag-pt">$133</span> · Feb 17, 2026</div></div>
+        <div class="ag"><div class="ag-firm">Seaport Global</div><div class="ag-detail">Buy · <span class="ag-pt">$145</span> · Feb 25, 2026</div></div>
+        <div class="ag"><div class="ag-firm">Needham</div><div class="ag-detail">Buy · <span class="ag-pt">$124</span> · Mar 6, 2026</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- CONCLUSION STRIP -->
+<div class="conc">
+  <div class="conc-in">
+    <div>
+      <div style="font-family:var(--fm);font-size:var(--txs);color:var(--el);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px">Investment Verdict</div>
+      <div style="font-family:var(--fd);font-weight:900;font-size:var(--txl);letter-spacing:-.03em;line-height:1.2;margin-bottom:8px">A $4.5B backlog, 9.6% FCF yield, 20% ARR growth business priced at 13.6× P/E. The market disagrees with the data. That is the trade.</div>
+      <a href="ITRI_ShaoChen_Hsiao.pdf" onclick="dlPDF(event)" style="display:inline-flex;align-items:center;gap:7px;margin-top:12px;background:var(--el);color:#fff;border-radius:7px;padding:10px 18px;font-size:var(--txs);font-weight:600;text-decoration:none;">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1v8M4 6l3 3 3-3M2 12h10" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Download Full Report PDF — 40 pages + Appendices A–I
+      </a>
+    </div>
+    <div style="text-align:center;flex-shrink:0">
+      <div style="font-family:var(--fd);font-weight:900;font-size:3.5rem;color:var(--gn);letter-spacing:-.04em;line-height:1">BUY</div>
+      <div style="font-family:var(--fm);font-size:var(--txb);color:var(--el);font-weight:600">$155 · +74.8%</div>
+      <div style="font-family:var(--fm);font-size:var(--txs);color:var(--tf);margin-top:4px">3–5% position vs IWR</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="fi">
+    <p>
+      <strong>ShaoChen Hsiao</strong> · Perplexity Computer Stock Pitch Competition · April 3, 2026<br>
+      <a href="https://www.linkedin.com/in/shao-chen-hsiao" target="_blank" rel="noopener" style="color:var(--el);text-decoration:none;font-weight:600;display:inline-flex;align-items:center;gap:5px;margin-top:6px">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        linkedin.com/in/shao-chen-hsiao
+      </a>
+    </p>
+    <p style="margin-top:8px">Sources: Bloomberg Terminal · CB Insights · PitchBook · Statista / Frost &amp; Sullivan · Edison Electric Institute · DOE SPARK · SEC Filings (ITRI 10-K/10-Q) · Itron FY2025 Earnings · Bloomberg Analyst Consensus</p>
+    <p style="margin-top:8px;color:var(--tf)">Research and analysis only — not personalized financial advice. Consult a qualified financial advisor before making investment decisions.</p>
+  </div>
+</footer>
+
+<script>
+function tog(btn){const body=btn.nextElementSibling;const open=body.classList.toggle('open');btn.classList.toggle('open',open)}
+const els=document.querySelectorAll('section[id]');
+const as=document.querySelectorAll('.nl a');
+els.forEach(s=>new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)as.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id));});},{threshold:.25}).observe(s));
+const C=s=>getComputedStyle(document.documentElement).getPropertyValue(s).trim();
+const bOpts=(yfmt)=>({responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{backgroundColor:'#fff',borderColor:C('--bd'),borderWidth:1,titleColor:C('--tx'),bodyColor:C('--tm'),padding:10,cornerRadius:6,callbacks:yfmt?{label:c=>yfmt(c.raw)}:{}}},scales:{x:{grid:{color:C('--bd'),drawBorder:false},ticks:{color:C('--tmt'),font:{family:'JetBrains Mono',size:9}}},y:{grid:{color:C('--bd'),drawBorder:false},ticks:{color:C('--tmt'),font:{family:'JetBrains Mono',size:9}}}}});
+new Chart(document.getElementById('fcf'),{type:'bar',data:{labels:['FY21','FY22','FY23','FY24','FY25'],datasets:[{data:[120,5,98,208,381],backgroundColor:['#bfdbfe','#fca5a5','#bfdbfe','#93c5fd','#22c55e'],borderColor:['#0066cc','#c53030','#0066cc','#3388dd','#16a34a'],borderWidth:1.5,borderRadius:5}]},options:bOpts(v=>'$'+v+'M')});
+new Chart(document.getElementById('gm'),{type:'line',data:{labels:['FY21','FY22','FY23','FY24','FY25'],datasets:[{data:[28.9,29.1,32.8,34.4,37.5],borderColor:'#0066cc',backgroundColor:'rgba(0,102,204,.07)',borderWidth:2.5,tension:.35,fill:true,pointBackgroundColor:'#0066cc',pointRadius:5,pointBorderColor:'#fff',pointBorderWidth:2}]},options:{...bOpts(v=>v+'%'),scales:{x:bOpts().scales.x,y:{...bOpts().scales.y,min:26,max:40,ticks:{...bOpts().scales.y.ticks,callback:v=>v+'%'}}}}});
+new Chart(document.getElementById('arr'),{type:'bar',data:{labels:['FY22','FY23','FY24','FY25'],datasets:[{data:[200,255,307,368],backgroundColor:'rgba(0,135,90,.15)',borderColor:'#00875a',borderWidth:1.5,borderRadius:5}]},options:bOpts(v=>'$'+v+'M')});
+new Chart(document.getElementById('geo'),{type:'bar',data:{labels:['US & Canada','EMEA','Asia-Pacific'],datasets:[{label:'FY2020',data:[1430,594,145],backgroundColor:'rgba(0,102,204,.2)',borderColor:'#0066cc',borderWidth:1.5,borderRadius:3},{label:'FY2024',data:[2010,339,95],backgroundColor:['rgba(0,135,90,.6)','rgba(197,48,48,.4)','rgba(197,48,48,.4)'],borderColor:['#00875a','#c53030','#c53030'],borderWidth:1.5,borderRadius:3}]},options:{...bOpts(v=>'$'+v+'M'),plugins:{...bOpts().plugins,legend:{display:true,labels:{color:C('--tmt'),font:{family:'JetBrains Mono',size:9},boxWidth:10}}}}});
+new Chart(document.getElementById('seg'),{type:'bar',data:{labels:['FY2023','FY2024','FY2025'],datasets:[{label:'Outcomes (SaaS)',data:[280,314,360],backgroundColor:'rgba(0,135,90,.7)',borderColor:'#00875a',borderWidth:1.5,borderRadius:4},{label:'Networked Solutions',data:[1520,1650,1557],backgroundColor:'rgba(0,102,204,.35)',borderColor:'#0066cc',borderWidth:1.5,borderRadius:4},{label:'Device Solutions',data:[502,477,447],backgroundColor:'rgba(180,83,9,.35)',borderColor:'#b45309',borderWidth:1.5,borderRadius:4},{label:'Resiliency (AI)',data:[null,null,3],backgroundColor:'rgba(139,92,246,.75)',borderColor:'#7c3aed',borderWidth:1.5,borderRadius:4}]},options:{...bOpts(v=>'$'+v+'M'),plugins:{...bOpts().plugins,legend:{display:true,labels:{color:C('--tmt'),font:{family:'JetBrains Mono',size:9},boxWidth:10,padding:14}},tooltip:{...bOpts().plugins.tooltip,callbacks:{label:c=>c.raw==null?'':' '+c.dataset.label+': $'+c.raw+'M'}}},scales:{x:{...bOpts().scales.x,stacked:false},y:{...bOpts().scales.y,ticks:{...bOpts().scales.y.ticks,callback:v=>'$'+v+'M'}}}}});
+
+// Force PDF download regardless of server Content-Disposition header
+function dlPDF(e) {
+  e.preventDefault();
+  const url = 'ITRI_ShaoChen_Hsiao.pdf';
+  fetch(url)
+    .then(r => r.blob())
+    .then(blob => {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'ITRI ShaoChen Hsiao.pdf';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    })
+    .catch(() => window.open(url, '_blank')); // fallback: open in new tab
+}
+</script>
+
+<script>
+// Live ITRI stock price — updates every 60 seconds via Yahoo Finance
+(function livePrice() {
+  const SYMBOL = 'ITRI';
+  const FALLBACK = 88.69;
+
+  function fmt(n) { return '$' + n.toFixed(2); }
+
+  function fmtDate(ts) {
+    const d = new Date(ts * 1000);
+    return d.toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' });
+  }
+
+  function fmtChange(chg, pct) {
+    const sign = chg >= 0 ? '+' : '';
+    const color = chg >= 0 ? 'var(--gn)' : 'var(--rd)';
+    return { text: sign + chg.toFixed(2) + ' (' + sign + pct.toFixed(2) + '%)', color };
+  }
+
+  function applyPrice(price, change, changePct, ts) {
+    const priceEl   = document.getElementById('live-price-nav');
+    const dateEl    = document.getElementById('live-date-nav');
+    const changeEl  = document.getElementById('live-change-nav');
+    const heroEl    = document.getElementById('live-price-hero');
+
+    if (priceEl)  priceEl.textContent  = fmt(price);
+    if (heroEl)   heroEl.textContent   = fmt(price);
+    if (dateEl && ts)   dateEl.textContent   = fmtDate(ts);
+    if (changeEl && change !== undefined) {
+      const c = fmtChange(change, changePct);
+      changeEl.textContent  = c.text;
+      changeEl.style.color  = c.color;
+    }
+  }
+
+  async function fetchPrice() {
+    try {
+      // Yahoo Finance v8 quote endpoint via allorigins proxy (avoids CORS)
+      const url = 'https://query1.finance.yahoo.com/v8/finance/chart/' + SYMBOL + '?interval=1d&range=1d';
+      const proxy = 'https://corsproxy.io/?' + encodeURIComponent(url);
+      const res  = await fetch(proxy, { signal: AbortSignal.timeout(8000) });
+      const json = await res.json();
+      const meta = json?.chart?.result?.[0]?.meta;
+      if (!meta) throw new Error('no meta');
+      const price  = meta.regularMarketPrice || meta.previousClose || FALLBACK;
+      const prev   = meta.chartPreviousClose || meta.previousClose  || price;
+      const change = price - prev;
+      const pct    = (change / prev) * 100;
+      const ts     = meta.regularMarketTime;
+      applyPrice(price, change, pct, ts);
+    } catch(e) {
+      // Silently keep fallback price — no broken UI
+      console.warn('Live price fetch failed:', e.message);
+    }
+  }
+
+  // Fetch immediately on load, then every 60s
+  fetchPrice();
+  setInterval(fetchPrice, 60000);
+}());
+</script>
+</body>
+</html>

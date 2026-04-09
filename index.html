@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ITRON — Before You Read the Numbers</title>
+<link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@700,800,900&f[]=satoshi@400,500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;font-family:'Satoshi',sans-serif;-webkit-font-smoothing:antialiased}
+
+/* ── PHOTO BACKGROUNDS ───────────────────────────────── */
+.bg{
+  position:fixed;inset:0;
+  background-size:cover;background-position:center;
+  opacity:0;transition:opacity 1.3s cubic-bezier(.4,0,.2,1);
+}
+.bg.on{opacity:1}
+#bg0{background-image:url('family_portrait.jpg')}
+#bg0::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,.75) 38%,rgba(0,0,0,.25) 100%)}
+#bg1{background-image:url('worker_job.jpg')}
+#bg1::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,.70) 42%,rgba(0,0,0,.18) 100%)}
+#bg2{background-image:url('accident_moment.jpg')}
+#bg2::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,.62) 32%,rgba(10,0,0,.35) 100%)}
+#bg3{background-image:url('ai_save.jpg')}
+#bg3::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,.66) 34%,rgba(0,5,20,.25) 100%)}
+#bg4{background-image:url('family_reunion.jpg')}
+#bg4::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,.70) 38%,rgba(0,0,0,.22) 100%)}
+
+/* ── EFFECTS ─────────────────────────────────────────── */
+#flash{position:fixed;inset:0;z-index:20;background:#fff;opacity:0;pointer-events:none;transition:opacity .08s}
+#redvfx{position:fixed;inset:0;z-index:19;pointer-events:none;
+  background:radial-gradient(ellipse at 60% 50%,rgba(180,0,0,.88),rgba(40,0,0,.6) 50%,transparent 80%);
+  opacity:0;transition:opacity .5s}
+#rwbar{position:fixed;top:0;left:0;right:0;z-index:30;height:4px;
+  background:linear-gradient(90deg,#00e5ff,#0066cc 60%,#00ff88);
+  transform:scaleX(0);transform-origin:right;pointer-events:none}
+
+/* ── SCENE PANELS ────────────────────────────────────── */
+.panel{
+  position:fixed;inset:0;z-index:5;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:clamp(2.5rem,6vw,6rem) clamp(1.5rem,6vw,7rem);
+  opacity:0;pointer-events:none;transition:opacity .15s;
+}
+.panel.on{opacity:1;pointer-events:auto}
+
+/* ── TYPOGRAPHY ──────────────────────────────────────── */
+.ey{
+  font-family:'JetBrains Mono',monospace,sans-serif;
+  font-size:clamp(.62rem,.52rem+.45vw,.78rem);
+  letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(255,255,255,.42);
+  margin-bottom:clamp(.7rem,1.2vh,1rem);
+  opacity:0;transform:translateY(8px);
+  transition:opacity .7s ease,transform .7s ease;
+}
+.panel.on .ey{opacity:1;transform:none}
+
+.hl{
+  font-family:'Cabinet Grotesk',sans-serif;
+  font-weight:900;
+  font-size:clamp(2.4rem,6vw,5.8rem);
+  letter-spacing:-.04em;line-height:1.0;
+  color:#fff;max-width:13ch;
+  margin-bottom:clamp(.8rem,1.5vh,1.3rem);
+  text-shadow:0 2px 24px rgba(0,0,0,.25);
+  opacity:0;transform:translateY(18px);
+  transition:opacity .8s .12s ease,transform .8s .12s ease;
+}
+.panel.on .hl{opacity:1;transform:none}
+.panel.on .ai-hero-text{opacity:1!important;transform:none!important}
+.hl .el{color:#00e5ff}
+.hl .gn{color:#00e887}
+.hl .rd{color:#ff4433}
+.hl .am{color:rgba(255,200,80,.95)}
+
+.bd{
+  font-size:clamp(.95rem,1.3vw,1.2rem);
+  color:rgba(255,255,255,.68);
+  line-height:1.7;max-width:42ch;
+  opacity:0;transform:translateY(14px);
+  transition:opacity .8s .26s ease,transform .8s .26s ease;
+}
+.panel.on .bd{opacity:1;transform:none}
+.bd strong{color:#fff}
+
+/* ── BADGE ───────────────────────────────────────────── */
+.badge{
+  display:inline-flex;align-items:center;gap:7px;
+  border-radius:6px;padding:6px 14px;
+  font-family:'JetBrains Mono',monospace,sans-serif;
+  font-size:.7rem;font-weight:600;letter-spacing:.07em;
+  margin-bottom:.9rem;width:fit-content;
+  opacity:0;transform:translateY(8px);
+  transition:opacity .7s .04s,transform .7s .04s;
+}
+.panel.on .badge{opacity:1;transform:none}
+.badge.danger{background:rgba(180,0,0,.22);border:1px solid rgba(255,60,60,.45);color:#ff6060}
+.badge.safe  {background:rgba(0,100,50,.22); border:1px solid rgba(0,220,120,.45);color:#00e887}
+.badge::before{content:'';width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.badge.danger::before{background:#ff4040;animation:bdot .7s infinite}
+.badge.safe::before  {background:#00e887;animation:bdot 1.4s infinite}
+@keyframes bdot{0%,100%{opacity:1}50%{opacity:.15}}
+
+/* ── AI HUD ──────────────────────────────────────────── */
+.hud{
+  position:absolute;
+  top:clamp(2rem,4vh,4rem);right:clamp(1.5rem,3vw,3.5rem);
+  background:rgba(0,0,0,.58);
+  border:1px solid rgba(0,220,255,.32);
+  border-radius:10px;padding:14px 18px;
+  font-family:'JetBrains Mono',monospace,sans-serif;
+  font-size:clamp(.6rem,.56rem+.25vw,.75rem);
+  color:rgba(0,220,255,.9);line-height:1.9;
+  backdrop-filter:blur(14px);
+  opacity:0;pointer-events:none;
+  transition:opacity .8s .4s;
+}
+.panel.on .hud{opacity:1}
+.hdot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:6px;
+  background:#00e5ff;animation:bdot .9s infinite}
+
+/* ── SKIP & DOTS ─────────────────────────────────────── */
+#skip{
+  position:fixed;top:clamp(14px,2.5vh,24px);right:clamp(14px,2.5vw,28px);
+  z-index:50;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);
+  color:rgba(255,255,255,.5);font-family:'Satoshi',sans-serif;
+  font-size:.75rem;padding:7px 16px;border-radius:100px;
+  cursor:pointer;transition:all .2s;letter-spacing:.04em;
+  backdrop-filter:blur(8px);
+}
+#skip:hover{background:rgba(255,255,255,.18);color:#fff}
+
+#dots{
+  position:fixed;bottom:clamp(18px,3.5vh,36px);
+  left:50%;transform:translateX(-50%);
+  z-index:50;display:flex;gap:8px;align-items:center;
+}
+.dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.2);
+  transition:all .4s;cursor:pointer}
+.dot.on{background:#fff;width:22px;border-radius:3px}
+
+/* ── PARTICLE CANVAS ─────────────────────────────────── */
+canvas{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.45}
+
+/* ── CTA (final scene) ───────────────────────────────── */
+.cta-btn{
+  display:inline-flex;align-items:center;gap:10px;
+  background:linear-gradient(135deg,#0055cc,#0080ff);
+  color:#fff;border:none;border-radius:12px;
+  padding:clamp(13px,2vh,18px) clamp(24px,4vw,44px);
+  font-family:'Cabinet Grotesk',sans-serif;font-weight:800;
+  font-size:clamp(.95rem,.85rem+.5vw,1.15rem);letter-spacing:-.01em;
+  cursor:pointer;text-decoration:none;
+  margin-top:clamp(1.5rem,3vh,2.5rem);
+  opacity:0;transform:translateY(12px);
+  transition:opacity .8s .55s,transform .8s .55s,box-shadow .2s;
+  animation:ctapulse 2.5s .55s ease-in-out infinite;
+}
+.panel.on .cta-btn{opacity:1;transform:none}
+.cta-btn:hover{transform:translateY(-3px)!important;box-shadow:0 12px 40px rgba(0,100,255,.5);animation:none}
+@keyframes ctapulse{0%,100%{box-shadow:0 0 0 0 rgba(0,120,255,.4)}50%{box-shadow:0 0 0 14px rgba(0,120,255,0)}}
+
+.stat-row{
+  display:flex;gap:clamp(8px,1.5vw,16px);flex-wrap:wrap;
+  margin-top:clamp(1rem,2vh,1.8rem);
+  opacity:0;transform:translateY(10px);
+  transition:opacity .8s .38s,transform .8s .38s;
+}
+.panel.on .stat-row{opacity:1;transform:none}
+.stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);
+  backdrop-filter:blur(8px);border-radius:10px;padding:11px 17px;text-align:center;min-width:88px}
+.sn{font-family:'Cabinet Grotesk',sans-serif;font-weight:900;
+  font-size:clamp(1.1rem,2vw,1.7rem);color:#fff;letter-spacing:-.02em;line-height:1}
+.sl{font-size:.62rem;color:rgba(255,255,255,.38);letter-spacing:.07em;text-transform:uppercase;margin-top:3px}
+
+/* ITRON wordmark */
+.wm{font-family:'Cabinet Grotesk',sans-serif;font-weight:900;
+  letter-spacing:-.04em;font-size:clamp(3rem,6vw,6rem);color:#fff;
+  margin-bottom:.3rem;
+  opacity:0;transform:translateY(18px);
+  transition:opacity .9s,transform .9s}
+.panel.on .wm{opacity:1;transform:none}
+.wm .wdot{color:#0080ff}
+.wm-sub{font-family:'JetBrains Mono',monospace,sans-serif;font-size:var(--txs,.72rem);
+  color:rgba(255,255,255,.32);letter-spacing:.1em;text-transform:uppercase;
+  margin-bottom:1.8rem;
+  opacity:0;transition:opacity .8s .14s}
+.panel.on .wm-sub{opacity:1}
+</style>
+</head>
+<body>
+
+<!-- BACKGROUNDS -->
+<div class="bg on" id="bg0"></div>
+<div class="bg" id="bg1"></div>
+<div class="bg" id="bg2"></div>
+<div class="bg" id="bg3"></div>
+<div class="bg" id="bg4"></div>
+
+<!-- EFFECTS -->
+<div id="flash"></div>
+<div id="redvfx"></div>
+<div id="rwbar"></div>
+
+<!-- PARTICLE CANVAS -->
+<canvas id="cvs"></canvas>
+
+<!-- SKIP -->
+<button id="skip" onclick="goMain()">Skip ›</button>
+
+<!-- PROGRESS DOTS -->
+<div id="dots">
+  <div class="dot on" onclick="go(0)"></div>
+  <div class="dot" onclick="go(1)"></div>
+  <div class="dot" onclick="go(2)"></div>
+  <div class="dot" onclick="go(3)"></div>
+  <div class="dot" onclick="go(4)"></div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     SCENE 0 — Family Portrait
+     "This is Marcus's reason."
+════════════════════════════════════════════ -->
+<div class="panel on" id="p0">
+  <div class="ey">A story about the people behind the grid</div>
+  <div class="hl">This is<br>Marcus's<br><span class="gn">reason.</span></div>
+  <p class="bd">
+    A field technician. <strong>16 years keeping the lights on.</strong><br>
+    A husband. And this week — a first-time father.
+  </p>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     SCENE 1 — On the Job
+     "Routine maintenance. Hidden danger."
+════════════════════════════════════════════ -->
+<div class="panel" id="p1">
+  <div class="ey">Monday, 6:42 AM — Substation 4B</div>
+  <div class="hl">Routine<br>maintenance.<br><span class="am">Hidden danger.</span></div>
+  <p class="bd">
+    He carries that family photo every shift.<br>
+    <strong>A reminder of who he's coming home to.</strong><br>
+    His crew is about to work near energised equipment.<br>
+    No system has flagged the risk. No AI has reviewed the job brief.
+  </p>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     SCENE 2 — The Accident (without AI)
+════════════════════════════════════════════ -->
+<div class="panel" id="p2">
+  <div class="badge danger">● Without AI Detection</div>
+  <div class="hl">The fault<br>was already<br><span class="rd">there.</span></div>
+  <p class="bd" style="color:rgba(255,185,175,.78)">
+    An unplanned energisation. The equipment live when it shouldn't be.<br>
+    No job safety brief reviewed it. No system flagged the hazard.<br>
+    <strong style="color:#ff7060">Marcus doesn't make it home tonight.</strong>
+  </p>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     SCENE 3 — AI Saves — ITRON AI HERO SCENE
+════════════════════════════════════════════ -->
+<div class="panel" id="p3" style="justify-content:center;align-items:flex-start">
+  <!-- Rewind eyebrow -->
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:clamp(.8rem,1.5vh,1.2rem);opacity:0;transform:translateY(8px);transition:opacity .7s,transform .7s" class="ey">
+    <!-- Real Itron logo — white version via brightness filter -->
+    <div style="filter:brightness(0) invert(1);opacity:.9"><svg viewBox="0 0 282 130.53" height="30" xmlns="http://www.w3.org/2000/svg" aria-label="Itron"><polygon fill="#FFC844" points="174.49,20.75 165.34,76.42 222.99,11.83"/><path fill="#D02C2F" d="M186.43,62.25l-11.92,13.36c4.17,3.2,7.01,8.28,7.01,13.95c0,9.7-7.87,17.57-17.57,17.57c-9.7,0-17.57-7.87-17.57-17.57c0-8.06,5.81-14.78,13.21-16.85l3.04-18.5c-18.78,0.88-34.1,16.35-34.1,35.35c0,19.56,15.86,35.42,35.42,35.42s35.42-15.86,35.42-35.42C199.37,78.62,194.22,68.75,186.43,62.25z"/><path fill="#D02C2F" d="M63.37,37.12l-19.26,3.51V58.1h-9.48v15.99h9.48v22.62c0,20.74,8.94,26.26,24.02,26.21c1.89-0.01,8.36-0.01,8.36-0.01l-0.02-19.77c0,0-6.6,0.18-8.16-0.52c-3.15-1.42-4.91-3.59-4.91-7.19c0-0.01-0.01-21.3-0.01-21.3h13.09v-0.17V58.1H63.37V37.12z"/><polygon fill="#D02C2F" points="7.57,33.86 7.57,122.9 27.11,122.9 27.11,30.27"/><path fill="#D02C2F" d="M123.07,54.87c-7.81,0.08-14.56,2.27-19.99,8.84l0-9.18l-14.21,2.61L84,58.07v64.83l19.13,0.02V88.63c0.01-0.68,0.01-3.01,0.01-3.54c0-7.95,6.44-14.18,14.39-14.39c2.35-0.06,5.75,0.51,7.26,1.33c3.58-8.72,11.41-15.04,11.41-15.04C132.18,55.21,128.31,54.82,123.07,54.87z"/><path fill="#D02C2F" d="M246.01,55.03c-7.81,0.06-14.74,2.87-19.92,9.01l-0.03-9.55L206.94,58v64.92h19.13V88.78c0.01-0.68,0.01-3.01,0.01-3.54c0-7.95,6.44-14.39,14.39-14.39c7.95,0,14.39,6.44,14.39,14.39c0,0.19,0.04,1.93,0.04,2.66v34.98h19.53V87.76C274.38,62.74,262.73,54.91,246.01,55.03z"/></svg></div>
+    <span style="font-family:var(--fm,.72rem);font-size:clamp(.62rem,.52rem+.45vw,.78rem);letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.45)">↺ &nbsp;Rewind. Another path.</span>
+  </div>
+
+  <!-- THE BIG STATEMENT — takes full visual weight -->
+  <div style="
+    font-family:'Cabinet Grotesk',sans-serif;
+    font-weight:900;
+    font-size:clamp(3rem,10vw,9.5rem);
+    letter-spacing:-.05em;
+    line-height:.95;
+    color:#fff;
+    margin-bottom:clamp(.6rem,1.2vh,1rem);
+    opacity:0;transform:translateY(24px);
+    transition:opacity 1s .1s,transform 1s .1s;
+    text-shadow:0 0 80px rgba(0,180,255,.35),0 4px 40px rgba(0,0,0,.4);
+  " class="ai-hero-text">
+    With<br>
+    <span style="
+      background:linear-gradient(135deg,#00e5ff 0%,#0066ff 50%,#00ff88 100%);
+      -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+      background-clip:text;
+      filter:drop-shadow(0 0 30px rgba(0,200,255,.5));
+    ">ITRON AI</span>
+  </div>
+
+  <!-- Sub line -->
+  <p class="bd" style="transition-delay:.35s;max-width:34ch">
+    Urbint's AI reviews the job safety brief and equipment status — <strong>before Marcus's crew arrives on site.</strong><br>
+    Energisation hazard flagged. Work order stopped. Life protected.
+  </p>
+
+  <!-- AI HUD -->
+  <div class="hud">
+    <div><span class="hdot"></span>ENERGISATION HAZARD · JOB #4B221</div>
+    <div><span class="hdot" style="background:#ff4040;animation-duration:.5s"></span>WORK ORDER STOPPED</div>
+    <div style="color:rgba(0,255,150,.88)"><span class="hdot" style="background:#00ff88"></span>ALERT SENT TO MARCUS</div>
+    <div style="color:rgba(255,255,255,.26);font-size:.58rem;margin-top:4px">ITRON RESILIENCY · URBINT AI · 06:51:22</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     SCENE 4 — Family Reunion + CTA
+     "He made it home."
+════════════════════════════════════════════ -->
+<div class="panel" id="p4">
+  <div class="ey" style="color:rgba(100,255,160,.5)">5:47 PM · Front door</div>
+  <div class="hl">He made<br>it <span class="gn">home.</span></div>
+  <p class="bd" style="color:rgba(210,255,228,.78)">
+    To Sarah. To Lily.<br>
+    <strong style="color:#fff">Because a system was watching when no one else could.</strong>
+  </p>
+  <a href="analysis.html" class="cta-btn" id="cta">
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 9h12M10 5l5 4-5 4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Read the Full Investment Analysis
+  </a>
+  <p style="font-size:.62rem;color:rgba(255,255,255,.18);margin-top:1rem;letter-spacing:.05em">ITRI · NASDAQ · BUY · Target $155 · ShaoChen Hsiao · April 2026</p>
+</div>
+
+<script>
+// ── PARTICLE BACKGROUND ─────────────────────────────────
+const cvs = document.getElementById('cvs');
+const ctx = cvs.getContext('2d');
+let W, H;
+const resize = () => { W = cvs.width = innerWidth; H = cvs.height = innerHeight; };
+resize(); addEventListener('resize', resize);
+
+const pts = Array.from({length:90}, () => ({
+  x: Math.random() * 1e4, y: Math.random() * 1e4,
+  vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25,
+  r: Math.random() * 1.3 + .4, a: Math.random() * .28 + .05,
+  c: ['#4a9eff','#00e5ff','#ffffff'][Math.floor(Math.random() * 3)]
+}));
+
+(function animPts() {
+  ctx.clearRect(0, 0, W, H);
+  pts.forEach(p => {
+    p.x = (p.x + p.vx + W) % W;
+    p.y = (p.y + p.vy + H) % H;
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fillStyle = p.c; ctx.globalAlpha = p.a; ctx.fill();
+  });
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(animPts);
+})();
+
+// ── SCENE CONTROLLER ────────────────────────────────────
+const N = 5;
+const bgs    = Array.from({length:N}, (_,i) => document.getElementById('bg'+i));
+const panels = Array.from({length:N}, (_,i) => document.getElementById('p'+i));
+const dots   = document.querySelectorAll('.dot');
+let cur = 0, timer = null;
+const DELAYS = [5000, 4500, 8000, 5500, 99999]; // scene2 extended for emotional weight
+
+function setDots(n) {
+  dots.forEach((d,i) => d.classList.toggle('on', i === n));
+}
+
+function go(n) {
+  if (n < 0 || n >= N) return;
+  clearTimeout(timer);
+
+  // Deactivate old
+  bgs[cur].classList.remove('on');
+  panels[cur].classList.remove('on');
+
+  // Activate new
+  bgs[n].classList.add('on');
+  panels[n].classList.add('on');
+  setDots(n);
+
+  // Scene effects
+  if (n === 2) {
+    // White flash → red vignette
+    setTimeout(() => {
+      const f = document.getElementById('flash');
+      f.style.opacity = '.9';
+      setTimeout(() => f.style.opacity = '0', 110);
+    }, 350);
+    setTimeout(() => {
+      const r = document.getElementById('redvfx');
+      r.style.opacity = '1';
+      setTimeout(() => { r.style.transition='opacity 2s'; r.style.opacity = '0'; }, 900);
+    }, 460);
+    // Shift particles red/dark
+    pts.forEach(p => { p.c = Math.random() < .5 ? '#ff4400' : '#660000'; });
+  }
+  if (n === 3) {
+    // Reset particles to blue
+    pts.forEach(p => { p.c = ['#4a9eff','#00e5ff','#ffffff'][Math.floor(Math.random()*3)]; });
+    // Rewind bar
+    const bar = document.getElementById('rwbar');
+    bar.style.transition = 'none';
+    bar.style.transform = 'scaleX(1)';
+    bar.style.transformOrigin = 'right';
+    setTimeout(() => {
+      bar.style.transition = 'transform 1.5s cubic-bezier(.4,0,.2,1)';
+      bar.style.transformOrigin = 'left';
+      bar.style.transform = 'scaleX(0)';
+    }, 80);
+  }
+  if (n === 4) {
+    // Green particles for reunion
+    pts.forEach(p => { p.c = ['#00ff88','#00e5ff','#4a9eff','#ffffff'][Math.floor(Math.random()*4)]; });
+    // Auto-redirect after 8s if user doesn't click
+    timer = setTimeout(() => { window.location.href = 'analysis.html'; }, 8000);
+    return;
+  }
+
+  cur = n;
+  // Trigger ambient audio for this scene
+  playSceneAudio(n);
+  timer = setTimeout(() => go(n + 1), DELAYS[n]);
+}
+
+// ── KEYBOARD / CLICK ────────────────────────────────────
+addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === ' ') go(cur + 1);
+  else if (e.key === 'ArrowLeft') go(cur - 1);
+  else if (e.key === 'Escape') goMain();
+});
+document.addEventListener('click', e => {
+  if (!e.target.closest('a, button, .dot')) go(cur + 1);
+});
+
+function goMain() { clearTimeout(timer); window.location.href = 'analysis.html'; }
+
+// ── AMBIENT AUDIO ENGINE (Web Audio API — zero file size) ────────
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx = null, masterGain = null, currentNodes = [];
+let audioStarted = false;
+
+function initAudio() {
+  if (audioCtx) return;
+  audioCtx = new AudioCtx();
+  masterGain = audioCtx.createGain();
+  masterGain.gain.setValueAtTime(0.18, audioCtx.currentTime);
+  masterGain.connect(audioCtx.destination);
+}
+
+function stopAllAudio(fadeSecs = 0.8) {
+  currentNodes.forEach(n => {
+    try {
+      n.gain.gain.setTargetAtTime(0, audioCtx.currentTime, fadeSecs / 4);
+      setTimeout(() => { try { n.source.stop(); } catch(e){} }, fadeSecs * 1000 + 200);
+    } catch(e){}
+  });
+  currentNodes = [];
+}
+
+function makeHum(freq, gainVal, type = 'sine') {
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+  gain.gain.setValueAtTime(0, audioCtx.currentTime);
+  gain.gain.linearRampToValueAtTime(gainVal, audioCtx.currentTime + 1.2);
+  osc.connect(gain);
+  gain.connect(masterGain);
+  osc.start();
+  currentNodes.push({ source: osc, gain });
+  return { source: osc, gain };
+}
+
+function makePulse(freq, gainVal, duration = 0.4, delay = 0) {
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = 'sine';
+  osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+  gain.gain.setValueAtTime(0, audioCtx.currentTime);
+  const start = audioCtx.currentTime + delay;
+  gain.gain.setValueAtTime(gainVal, start);
+  gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+  osc.connect(gain);
+  gain.connect(masterGain);
+  osc.start(start);
+  osc.stop(start + duration + 0.1);
+}
+
+function playSceneAudio(idx) {
+  if (!audioCtx) return;
+  stopAllAudio(0.6);
+  setTimeout(() => {
+    switch(idx) {
+      case 0: // Warm home — soft low hum, gentle
+        makeHum(60,  0.12, 'sine');
+        makeHum(120, 0.06, 'sine');
+        makeHum(180, 0.03, 'sine');
+        break;
+      case 1: // Field work — industrial electrical hum
+        makeHum(50,  0.14, 'sawtooth');
+        makeHum(100, 0.06, 'sawtooth');
+        makeHum(150, 0.03, 'sawtooth');
+        // subtle high crackle
+        makeHum(2400, 0.008, 'sine');
+        break;
+      case 2: // Danger — tension, dissonant
+        makeHum(55,  0.12, 'sawtooth');
+        makeHum(58,  0.08, 'sawtooth'); // dissonant interval
+        makeHum(110, 0.04, 'square');
+        // arc fault impact pulses
+        [0.35, 0.42, 0.48].forEach(d =>
+          makePulse(800 + Math.random()*400, 0.3, 0.18, d));
+        break;
+      case 3: // AI save — clean electronic ping, hopeful
+        makeHum(80, 0.06, 'sine');
+        // ITRON AI activation tones — ascending
+        [0.1, 0.4, 0.65].forEach((d, i) =>
+          makePulse(440 + i * 220, 0.28, 0.6, d));
+        // Sustained clean tone
+        setTimeout(() => makeHum(330, 0.09, 'sine'), 900);
+        break;
+      case 4: // Home — warm, resolved chord
+        makeHum(65,  0.10, 'sine');
+        makeHum(130, 0.07, 'sine');
+        makeHum(195, 0.05, 'sine');
+        makeHum(260, 0.03, 'sine');
+        break;
+    }
+  }, 700);
+}
+
+// Start audio on first user interaction
+function startAudio() {
+  if (audioStarted) return;
+  initAudio();
+  audioStarted = true;
+  playSceneAudio(0);
+}
+document.addEventListener('click', startAudio, { once: true });
+document.addEventListener('keydown', startAudio, { once: true });
+document.addEventListener('touchstart', startAudio, { once: true });
+
+// ── INIT ────────────────────────────────────────────────
+cur = 0;
+timer = setTimeout(() => go(1), DELAYS[0]);
+</script>
+</body>
+</html>
